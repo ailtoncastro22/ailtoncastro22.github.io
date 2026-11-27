@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ailton Mereles De Castro Junior · Dados, BI, Geo e Automação</title>
+  <meta name="description" content="Portfólio de Ailton Mereles De Castro Junior: análise de dados, BI, geoprocessamento e automação com IA.">
+  <meta property="og:title" content="Ailton Mereles De Castro Junior · Portfólio">
+  <meta property="og:description" content="Projetos de dados, BI, geoprocessamento e automação com IA.">
+  <meta property="og:image" content="img/02-dashboard.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <nav class="nav">
+      <a class="marca" href="#">Ailton Mereles De Castro Junior</a>
+      <div class="links">
+        <a href="#projetos">Projetos</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#contato">Contato</a>
+        <button id="tema" class="tema" aria-label="Alternar tema claro/escuro">◐</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Dados · BI · Geoprocessamento · Automação com IA</p>
+      <h1>Transformo dados brutos em <span>decisões</span>.</h1>
+      <p class="sub">Analiso dados com Python e SQL, construo dashboards em Excel e Power BI, faço análises espaciais e
+        automatizo rotinas que tomavam horas. Abaixo, projetos com código aberto e resultados.</p>
+      <div class="cta">
+        <a class="btn" href="#projetos">Ver projetos</a>
+        <a class="btn sec" href="https://www.linkedin.com/in/ailton-mereles/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="titulo-secao">
+        <h2>Projetos</h2>
+        <div class="filtros" role="group" aria-label="Filtrar por área">
+          <button class="filtro ativo" data-area="Todos">Todos</button>
+          <button class="filtro" data-area="Dados">Dados</button>
+          <button class="filtro" data-area="BI">BI</button>
+          <button class="filtro" data-area="Geo">Geo</button>
+          <button class="filtro" data-area="Automação/IA">Automação/IA</button>
+        </div>
+      </div>
+      <div id="grade" class="grade"></div>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <div class="skills">
+        <div><h3>Dados</h3><p>Python, pandas, NumPy, SQL (CTEs, window functions), Jupyter, estatística descritiva</p></div>
+        <div><h3>BI</h3><p>Excel avançado, Power BI, DAX, modelagem dimensional, visualização de dados</p></div>
+        <div><h3>Geo</h3><p>GeoPandas, Shapely, Folium, QGIS, projeções (SIRGAS 2000/UTM), análise espacial</p></div>
+        <div><h3>Automação/IA</h3><p>Automação de relatórios, ETL, APIs, LLMs (Claude API), scikit-learn, testes com pytest</p></div>
+      </div>
+    </section>
+
+    <section id="contato" class="contato">
+      <h2>Vamos conversar?</h2>
+      <p>Aberto a oportunidades e projetos freelance.</p>
+      <ul>
+        <li>E-mail: <strong>ailtoncastro22@gmail.com</strong></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/ailton-mereles/" target="_blank" rel="noopener">linkedin.com/in/ailton-mereles/</a></li>
+        <li>GitHub: <a href="https://github.com/ailtoncastro22" target="_blank" rel="noopener">github.com/ailtoncastro22</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>© <span id="ano"></span> Ailton Mereles De Castro Junior</footer>
+
+  <script src="projetos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
