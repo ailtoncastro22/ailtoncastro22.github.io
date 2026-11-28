@@ -18,7 +18,7 @@ function render(area) {
         <div class="tags">${p.tags.map((t) => `<span>${escapar(t)}</span>`).join("")}</div>
         <div class="acoes">
           <a href="${p.repo}" target="_blank" rel="noopener">Código →</a>
-          ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener">Mapa interativo →</a>` : ""}
+          ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener">${p.demoTexto || "Mapa interativo →"}</a>` : ""}
         </div>
       </div>
     </article>`).join("");
