@@ -1,0 +1,174 @@
+// Idiomas do site: português (Brasil) é o padrão e fica escrito no próprio HTML; aqui está o inglês.
+// Elementos marcados com data-i18n (texto), data-i18n-html (texto com <em>) ou data-i18n-attr ("atributo:chave")
+// trocam de idioma; o original em português é guardado no próprio elemento para a volta.
+// A escolha vale nesta ordem: ?lang=en|pt na URL > escolha salva > português.
+(() => {
+  const EN = {
+    "doc.title": "Ailton Castro · Data and maps for carbon and ESG projects",
+    "doc.desc": "Portfolio of Ailton Mereles De Castro Junior, environmental engineer: data analysis, maps and dashboards for carbon and ESG projects.",
+    "skip": "Skip to content",
+    "nav.aria": "Main",
+    "nav.projetos": "Projects",
+    "nav.como": "How I work",
+    "nav.contato": "Contact",
+    "idioma.aria": "Language",
+    "tema.aria": "Dark theme",
+    "hero.eyebrow": "Data analysis · Maps · Sustainability",
+    "hero.h1": "Maps and data for carbon and <em>ESG</em> projects.",
+    "hero.lead": "Environmental engineer with 8+ years of experience. I use data, maps and satellite imagery so that carbon and ESG projects can be approved by certification standards.",
+    "hero.cta": "See projects",
+    "hero.ferramentas": "Tools I use",
+    "novaaba": "(opens in a new tab)",
+    "mapa.titulo": "Example · map of a carbon project",
+    "mapa.ilustracao": "Illustration",
+    "mapa.alt": "Example map of a carbon project: the area protected by the project, the monitored surroundings, a river, a road with old deforestation and a highlighted new deforestation patch",
+    "mapa.pa": "Project area",
+    "mapa.entorno": "Monitored surroundings",
+    "mapa.antigo": "Old deforestation",
+    "mapa.novo": "New deforestation",
+    "mapa.rio": "River",
+    "mapa.estrada": "Road",
+    "mapa.ficticios": "Fictitious data",
+    "kpi.titulo": "01 · Track record",
+    "kpi.anos": "Years of experience",
+    "kpi.anos.sr": "More than 8 years",
+    "kpi.anos.un": "Environmental engineering, MBA in ESG and MBA in Project Management (USP)",
+    "kpi.projetos": "Carbon projects",
+    "kpi.projetos.sr": "More than 25 projects",
+    "kpi.projetos.un": "forest conservation projects under the Verra and Cercarbono standards",
+    "kpi.aprovados": "Projects approved in 1 year",
+    "kpi.aprovados.sr": "I contributed to the approval of 6 projects in one year",
+    "kpi.aprovados.un": "with my technical contribution",
+    "kpi.premio": "Award-winning project",
+    "kpi.premio.un": "I worked on it: winner of the Nature-Based Initiative of the Year award (Environmental Finance)",
+    "proj.rotulo": "02 · Projects",
+    "proj.h2": "Projects that show how I <em>work</em>",
+    "proj.lead": "14 hands-on projects, each with open-source code and a demo that runs in the browser. The data is fictitious, created for the examples, and the demos are in Portuguese.",
+    "filtro.titulo": "Filter by area",
+    "filtro.aria": "Filter projects by area",
+    "filtro.todos": "All",
+    "area.geo": "Maps & environment",
+    "area.dados": "Data analysis",
+    "area.bi": "Dashboards",
+    "area.ia": "Automation & AI",
+    "como.rotulo": "03 · How I work",
+    "como.h2": "From raw data to <em>decisions</em>",
+    "como.1": "Collect",
+    "como.1.txt": "I gather satellite imagery, official maps, spreadsheets and public registries.",
+    "como.2": "Organize",
+    "como.2.txt": "I clean, standardize and check the data so every source lines up.",
+    "como.3": "Analyze",
+    "como.3.txt": "I calculate indicators, find patterns and check that the numbers make sense.",
+    "como.4": "Communicate",
+    "como.4.txt": "I deliver clear maps, dashboards and reports for decision-makers.",
+    "ficha.geo": "QGIS, Google Earth Engine and Python for maps, satellite imagery and land analysis.",
+    "ficha.dados": "Python, SQL and statistics to answer business questions with numbers.",
+    "ficha.bi": "Power BI and advanced Excel to track targets and KPIs.",
+    "ficha.ia": "Reports that build themselves and artificial intelligence to read and classify text.",
+    "glossario": "Quick glossary",
+    "gl.redd": "Projects that earn carbon credits by avoiding deforestation",
+    "gl.arr": "Projects that earn carbon credits by reforesting",
+    "gl.verra": "International carbon credit certification standard",
+    "gl.cercarbono": "Carbon credit certification standard (Colombia)",
+    "gl.eudr": "EU law requiring deforestation-free products",
+    "gl.esg": "Companies' environmental, social and governance indicators",
+    "ct.rotulo": "04 · Contact",
+    "ct.h2": "Let's <em>talk</em>",
+    "ct.lead": "I'm open to jobs and projects in data analysis, GIS, ESG and carbon.",
+    "ct.copiar": "Copy",
+    "ct.email": " e-mail",
+    "ct.copiado": "E-mail copied",
+    "ct.falha": "Select the e-mail above to copy it",
+    "rodape.dados": "Project data is fictitious.",
+    "rodape.feito": "Site built by me, from scratch",
+    "rodape.topo": "Top",
+    // usados pelo script.js
+    "js.codigo": "Code",
+    "js.codigo.de": " for ",
+    "js.projetos": (n) => `${n} projects`,
+    "js.projetos.area": (n, area) => `${n} project${n === 1 ? "" : "s"} in ${area}`,
+  };
+  const PT_JS = {
+    "js.codigo": "Código",
+    "js.codigo.de": " de ",
+    "js.projetos": (n) => `${n} projetos`,
+    "js.projetos.area": (n, area) => `${n} projeto${n === 1 ? "" : "s"} em ${area}`,
+    "ct.copiado": "E-mail copiado",
+    "ct.falha": "Selecione o e-mail acima para copiar",
+    "area.geo": "Mapas e meio ambiente", "area.dados": "Análise de dados", "area.bi": "Dashboards", "area.ia": "Automação e IA",
+  };
+
+  const raiz = document.documentElement;
+  const titulo = { pt: document.title };
+  const meta = document.querySelector('meta[name="description"]');
+  const descricao = { pt: meta ? meta.content : "" };
+  const validos = ["pt", "en"];
+
+  function inicial() {
+    try {
+      const u = new URLSearchParams(location.search).get("lang");
+      if (validos.includes(u)) return u;
+    } catch (_) {}
+    try {
+      const s = localStorage.getItem("lingua");
+      if (validos.includes(s)) return s;
+    } catch (_) {}
+    return "pt";
+  }
+  let atual = inicial();
+
+  function aplicar(l) {
+    const en = l === "en";
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      if (el.dataset.ptText === undefined) el.dataset.ptText = el.textContent;
+      const v = EN[el.dataset.i18n];
+      el.textContent = en && typeof v === "string" ? v : el.dataset.ptText;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      if (el.dataset.ptHtml === undefined) el.dataset.ptHtml = el.innerHTML;
+      const v = EN[el.dataset.i18nHtml];
+      el.innerHTML = en && typeof v === "string" ? v : el.dataset.ptHtml; // textos fixos deste arquivo, não vêm do usuário
+    });
+    document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+      el.dataset.i18nAttr.split(";").forEach((par) => {
+        const [attr, chave] = par.split(":").map((s) => s.trim());
+        const guarda = "pt" + attr.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
+        if (el.dataset[guarda] === undefined) el.dataset[guarda] = el.getAttribute(attr) || "";
+        el.setAttribute(attr, en && EN[chave] ? EN[chave] : el.dataset[guarda]);
+      });
+    });
+    document.title = en ? EN["doc.title"] : titulo.pt;
+    if (meta) meta.content = en ? EN["doc.desc"] : descricao.pt;
+    raiz.lang = en ? "en" : "pt-BR";
+    document.querySelectorAll(".idioma button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    atual = l;
+    document.dispatchEvent(new CustomEvent("linguachange", { detail: l }));
+  }
+
+  function mudar(l) {
+    if (!validos.includes(l) || l === atual) return;
+    try { localStorage.setItem("lingua", l); } catch (_) {}
+    try {
+      const url = new URL(location.href);
+      if (l === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
+      history.replaceState(null, "", url);
+    } catch (_) {}
+    aplicar(l);
+  }
+
+  window.I18N = {
+    get lingua() { return atual; },
+    // texto da chave no idioma atual (funções recebem argumentos)
+    t(chave, ...args) {
+      const v = (atual === "en" ? EN : PT_JS)[chave];
+      return typeof v === "function" ? v(...args) : v;
+    },
+    // campo de um projeto no idioma atual: usa "<campo>_en" em inglês, se existir
+    campo(p, nome) { return atual === "en" && p[nome + "_en"] != null ? p[nome + "_en"] : p[nome]; },
+    mudar,
+  };
+
+  document.querySelectorAll(".idioma button").forEach((b) => b.addEventListener("click", () => mudar(b.dataset.lang)));
+  if (atual !== "pt") aplicar(atual);
+  else document.querySelectorAll(".idioma button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === "pt")));
+})();

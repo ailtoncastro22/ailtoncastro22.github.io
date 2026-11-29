@@ -79,7 +79,12 @@
 
   // ---------- 6 e 7. Índice de projetos e filtros ----------
   const CLASSE = { "Geo": "geo", "Dados": "dados", "BI": "bi", "Automação/IA": "ia" };
-  const ROTULO = { "Geo": "Mapas e meio ambiente", "Dados": "Análise de dados", "BI": "Dashboards", "Automação/IA": "Automação e IA" };
+  // textos que dependem do idioma vêm do i18n.js (com português como reserva se ele não carregar)
+  const I = window.I18N || { lingua: "pt", t: () => undefined, campo: (p, n) => p[n] };
+  const CHAVE_AREA = { "Geo": "area.geo", "Dados": "area.dados", "BI": "area.bi", "Automação/IA": "area.ia" };
+  const ROTULO_PT = { "Geo": "Mapas e meio ambiente", "Dados": "Análise de dados", "BI": "Dashboards", "Automação/IA": "Automação e IA" };
+  const rotulo = (area) => I.t(CHAVE_AREA[area]) || ROTULO_PT[area] || area;
+  const txt = (chave, reserva, ...args) => I.t(chave, ...args) ?? reserva;
   const lista = $("#lista");
   const projetos = (Array.isArray(window.PROJETOS) ? window.PROJETOS : [])
     .filter((p) => p && typeof p === "object")
@@ -89,19 +94,28 @@
 
   function ficha(p) {
     const img = urlSegura(p.imagem), repo = urlSegura(p.repo), demo = urlSegura(p.demo);
-    const tags = Array.isArray(p.tags) ? p.tags.map(esc).join(" · ") : "";
+    const tg = I.campo(p, "tags");
+    const tags = Array.isArray(tg) ? tg.map(esc).join(" · ") : "";
+    const titulo = I.campo(p, "titulo");
     const id = esc(p.id);
     return `<li class="ficha-p" data-area="${esc(p.area)}" id="idx-${id}"><article>
-      <figure class="frame frame-mini"><div class="frame-miolo">${img ? `<img src="${img}" width="${+p.w || 4}" height="${+p.h || 3}" alt="${esc(p.alt || "")}" loading="lazy" decoding="async">` : ""}</div></figure>
+      <figure class="frame frame-mini"><div class="frame-miolo">${img ? `<img src="${img}" width="${+p.w || 4}" height="${+p.h || 3}" alt="${esc(I.campo(p, "alt") || "")}" loading="lazy" decoding="async">` : ""}</div></figure>
       <div class="fp-txt">
-        <p class="meta"><span class="area area-${CLASSE[p.area] || "geo"}">${esc(ROTULO[p.area] || p.area)}</span><span class="fig">${id} / ${total}</span></p>
-        <h4>${esc(p.titulo)}</h4>
-        <p class="resumo">${esc(p.resumo)}</p>
+        <p class="meta"><span class="area area-${CLASSE[p.area] || "geo"}">${esc(rotulo(p.area))}</span><span class="fig">${id} / ${total}</span></p>
+        <h4>${esc(titulo)}</h4>
+        <p class="resumo">${esc(I.campo(p, "resumo"))}</p>
         <p class="tags">${tags}</p>
-        <p class="links">${demo ? `<a class="lk-demo" href="${demo}">${esc(p.demoTexto || "Demo")} ${icone}</a>` : ""}${repo ? `<a class="lk-cod" href="${repo}">Código<span class="sr-only"> de ${esc(p.titulo)}</span> ${icone}</a>` : ""}</p>
+        <p class="links">${demo ? `<a class="lk-demo" href="${demo}">${esc(I.campo(p, "demoTexto") || "Demo")} ${icone}</a>` : ""}${repo ? `<a class="lk-cod" href="${repo}">${esc(txt("js.codigo", "Código"))}<span class="sr-only">${esc(txt("js.codigo.de", " de "))}${esc(titulo)}</span> ${icone}</a>` : ""}</p>
       </div></article></li>`;
   }
-  if (lista) lista.innerHTML = projetos.map(ficha).join("");
+  let areaAtual = "todos";
+  function renderizar() {
+    if (!lista) return;
+    lista.innerHTML = projetos.map(ficha).join("");
+    $$(".ficha-p", lista).forEach((li) => { li.hidden = areaAtual !== "todos" && li.dataset.area !== areaAtual; });
+  }
+  renderizar();
+  document.addEventListener("linguachange", () => { renderizar(); const st = $("#filtro-status"); if (st) st.textContent = ""; });
 
   const botoes = $$(".filtros button");
   botoes.forEach((b) => {
@@ -111,6 +125,7 @@
   const status = $("#filtro-status");
   botoes.forEach((b) => b.addEventListener("click", () => {
     const area = b.dataset.area;
+    areaAtual = area;
     const itens = $$(".ficha-p", lista);
     // conta pelos dados: a view transition aplica a mudança de forma assíncrona
     const n = area === "todos" ? total : projetos.filter((p) => p.area === area).length;
@@ -119,7 +134,7 @@
       botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       itens.forEach((li) => { li.hidden = area !== "todos" && li.dataset.area !== area; });
     });
-    if (status) status.textContent = area === "todos" ? `${n} projetos` : `${n} projeto${n === 1 ? "" : "s"} em ${ROTULO[area] || area}`;
+    if (status) status.textContent = area === "todos" ? txt("js.projetos", `${n} projetos`, n) : txt("js.projetos.area", `${n} projeto${n === 1 ? "" : "s"} em ${rotulo(area)}`, n, rotulo(area));
   }));
 
   // ---------- 8. Copiar e-mail ----------
@@ -130,9 +145,9 @@
     try {
       await navigator.clipboard.writeText(copiar.dataset.copy);
       uso.setAttribute("href", "#i-check");
-      aviso.textContent = "E-mail copiado";
+      aviso.textContent = txt("ct.copiado", "E-mail copiado");
     } catch (_) {
-      aviso.textContent = "Selecione o e-mail acima para copiar";
+      aviso.textContent = txt("ct.falha", "Selecione o e-mail acima para copiar");
     }
     clearTimeout(tCopia);
     tCopia = setTimeout(() => { uso.setAttribute("href", "#i-copy"); aviso.textContent = ""; }, 2000);

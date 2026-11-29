@@ -10,6 +10,7 @@ A linguagem visual vem da cartografia: papel cru e tinta verde-carvão no tema c
 - **Quatro estudos de caso** em bento (desafio → método → resultado) e **índice das 13 pranchas** com filtro por área
 - **Ficha técnica** (pipeline "do pixel ao relatório", habilidades e legenda de padrões) e **contato** com botão de copiar e-mail
 - Tema claro/escuro (segue o sistema e lembra a escolha), responsivo de 380 px ao desktop, `prefers-reduced-motion` respeitado
+- **Português e inglês**: português (Brasil) é o padrão; o botão PT | EN troca o idioma, a escolha fica salva e o link `?lang=en` abre direto em inglês ([`i18n.js`](i18n.js))
 - **Demos interativas** de todos os projetos em [`demos/`](demos/) e mapas em [`mapas/`](mapas/)
 
 ## Estrutura
@@ -18,8 +19,9 @@ A linguagem visual vem da cartografia: papel cru e tinta verde-carvão no tema c
 | `index.html` | Gerado a partir de `scripts/index.template.html` (não edite à mão) |
 | `style.css` | Tokens dos dois temas, layout e componentes |
 | `tema.js` | Aplica o tema salvo antes do CSS (evita "piscar") |
-| `script.js` | Tema, menu ativo, animações, índice de projetos, filtros e copiar e-mail |
-| `projetos.js` | Dados do índice: título, área, resumo, tags, imagem (com largura/altura reais), alt, links |
+| `script.js` | Tema, menu ativo, animações, lista de projetos, filtros e copiar e-mail |
+| `i18n.js` | Textos em inglês e troca de idioma (o português fica no próprio HTML) |
+| `projetos.js` | Dados da lista: título, área, resumo, tags, imagem (com largura/altura reais), alt e links, com campos `*_en` em inglês |
 | `fonts/` | Fraunces, Hanken Grotesk e JetBrains Mono em woff2 (subset latin) e as licenças OFL |
 | `assets/` | `contours.svg` (curvas de nível usadas como máscara) e `favicon.svg` |
 | `img/` | Imagens dos projetos em WebP e `og.png` (prévia ao compartilhar o link) |

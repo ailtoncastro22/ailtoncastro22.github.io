@@ -119,10 +119,16 @@ sub{font-size:.62em;vertical-align:-.25em;line-height:0}
 .marca-sel{fill:none;stroke:var(--alert);stroke-width:1.5}
 .marca-iso{fill:none;stroke:var(--accent);stroke-width:1.2}
 .nav-links{display:flex;gap:var(--s1);list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
-.nav-links a{display:inline-flex;align-items:center;min-block-size:44px;padding-inline:.7rem;color:var(--muted);font:500 var(--fs-sm) var(--f-text);text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) center bottom 10px/0 2px no-repeat;transition:color .16s,background-size .2s var(--ease)}
+.nav-links a{display:inline-flex;align-items:center;white-space:nowrap;min-block-size:44px;padding-inline:.7rem;color:var(--muted);font:500 var(--fs-sm) var(--f-text);text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) center bottom 10px/0 2px no-repeat;transition:color .16s,background-size .2s var(--ease)}
 .nav-links a:hover,.nav-links a[aria-current="true"]{color:var(--ink);background-size:calc(100% - 1.4rem) 2px}
 .nav-links a:focus-visible{outline-offset:-2px}
 html:not(.js) .filtros,html:not(.js) .tema,html:not(.js) .copiar{display:none}
+.idioma{display:inline-flex;flex:none;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden}
+.idioma button{min-inline-size:40px;block-size:42px;padding:0 .55rem;border:0;background:transparent;color:var(--muted);font:600 .75rem/1 var(--f-mono);letter-spacing:.06em;cursor:pointer;transition:background-color .16s,color .16s}
+.idioma button:hover{color:var(--ink)}
+.idioma button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.idioma button:focus-visible{outline-offset:-3px}
+@media (forced-colors:active){.idioma button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 .tema{inline-size:44px;block-size:44px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
 .tema:hover{border-color:var(--ink)}
 .tema .i{inline-size:18px;block-size:18px}
@@ -135,6 +141,11 @@ html:not(.js) .filtros,html:not(.js) .tema,html:not(.js) .copiar{display:none}
 }
 .progresso{display:none}
 @media (max-width:520px){
+  .idioma button{min-inline-size:34px;padding:0 .4rem}
+}
+@media (max-width:440px){
+  .nav-links li:nth-child(2){display:none}
+  .nav{gap:var(--s2)}
   .marca span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .marca{min-inline-size:44px;justify-content:center}
   .nav-links a{padding-inline:.55rem}
