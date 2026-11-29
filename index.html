@@ -8,12 +8,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script src="tema.js"></script>
-  <title>Ailton Castro · Geoprocessamento e dados para carbono e floresta</title>
-  <meta name="description" content="Portfólio de Ailton Mereles De Castro Junior: geoprocessamento e dados para projetos de carbono e meio ambiente (REDD+, ARR, EUDR), com demos interativas.">
+  <title>Ailton Castro · Geoprocessamento, dados e ESG para projetos de carbono</title>
+  <meta name="description" content="Portfólio de Ailton Mereles De Castro Junior: geoprocessamento, dados e ESG para projetos de carbono (REDD+, ARR, EUDR), com demos interativas.">
   <meta name="theme-color" content="#F2EFE6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0E1612" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ailton Castro · Geoprocessamento e dados para carbono e floresta">
+  <meta property="og:title" content="Ailton Castro · Geoprocessamento, dados e ESG para projetos de carbono">
   <meta property="og:description" content="Monitoramento de desmatamento, estoque de carbono, áreas para restauração e rastreabilidade EUDR, com código aberto e demos interativas.">
   <meta property="og:image" content="https://ailtoncastro22.github.io/img/og.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -59,78 +59,87 @@
     <section class="sec hero" id="inicio" aria-labelledby="h1">
       <div class="wrap hero-grid">
         <div class="hero-txt">
-          <p class="eyebrow"><span class="sel" aria-hidden="true"></span>Geoprocessamento · Carbono · Dados</p>
-          <h1 id="h1">Dados e mapas para medir carbono e proteger <em>floresta</em>.</h1>
-          <p class="lead">Sou Ailton Mereles De Castro Jr., analista de geoprocessamento e dados. Monto linhas de base REDD+, avalio áreas para restauração, rastreio cadeias para a EUDR e automatizo relatórios com Python, SQL, Power BI e IA.</p>
+          <p class="eyebrow"><span class="sel" aria-hidden="true"></span>Geoprocessamento · Dados · Carbono · ESG</p>
+          <h1 id="h1">Mapas e dados para projetos de carbono e <em>ESG</em>.</h1>
+          <p class="lead">Engenheiro ambiental com mais de 8 anos de experiência. Cuido do geoprocessamento e dos dados de projetos REDD+ e ARR, da elegibilidade à verificação.</p>
           <div class="acoes">
             <a class="btn btn-pri" href="#projetos">Ver projetos <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn btn-sec" href="https://www.linkedin.com/in/ailton-mereles/" rel="noopener" target="_blank">LinkedIn <svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">(abre em nova aba)</span></a>
           </div>
-          <ul class="padroes" aria-label="Metodologias e padrões com que trabalho">
-            <li>VM0048</li><li>VMD0055</li><li>VM0047</li><li>Cercarbono</li><li>EUDR</li>
+          <ul class="padroes" aria-label="Ferramentas e padrões com que trabalho">
+            <li>Python</li><li>Google Earth Engine</li><li>QGIS</li><li>Power BI</li><li>Verra</li><li>Cercarbono</li>
           </ul>
         </div>
 
         <figure class="carta deep" data-reveal>
-          <div class="carta-bar"><span>FIG. 00 · Área de estudo sintética</span><span aria-hidden="true">3,10° S · 60,02° O</span></div>
-          <svg class="carta-mapa" viewBox="0 0 480 400" role="img" aria-labelledby="carta-t">
-            <title id="carta-t">Mapa ilustrativo: curvas de nível, três áreas de projeto e um polígono de alerta destacado em volta de focos de mudança</title>
-            <defs><pattern id="hach" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1" opacity=".55"/></pattern></defs>
-            <g class="mm-isos">
-              <path class="mm-iso" pathLength="1" d="M305,70 L301,72 L297,74 L293,78 L290,82 L288,86 L286,90 L285,94 L284,98 L284,103 L284,107 L284,111 L285,115 L287,119 L289,123 L293,126 L297,129 L301,130 L305,130 L309,129 L313,128 L317,127 L321,125 L325,122 L328,119 L331,115 L334,111 L336,107 L337,103 L338,98 L338,94 L338,90 L337,86 L335,82 L332,78 L329,75 L325,72 L321,70 L317,69 L313,69 L309,69 L305,70"/>
-              <path class="mm-iso" pathLength="1" d="M331,4 L327,5 L323,7 L319,9 L315,12 L312,14 L307,18 L303,22 L299,26 L296,30 L293,33 L290,38 L287,42 L285,46 L283,49 L281,53 L279,58 L277,62 L276,66 L274,70 L273,74 L272,78 L271,82 L271,86 L270,90 L270,94 L269,98 L269,103 L269,107 L270,111 L270,115 L271,119 L272,123 L274,127 L276,131 L279,135 L283,139 L287,142 L291,144 L295,145 L299,145 L303,145 L307,145 L311,144 L315,143 L319,142 L323,140 L327,138 L331,136 L335,133 L339,131 L343,127 L347,123 L351,119 L355,115 L357,111 L361,107 L363,103 L365,98 L367,94 L369,90 L370,86 L372,82 L373,78 L374,74 L375,70 L375,66 L376,62 L376,58 L376,54 L376,50 L376,46 L375,42 L374,38 L374,34 L372,30 L371,26 L369,22 L367,18 L364,14 L360,10 L355,6 L351,4 L347,3 L343,2 L339,2 L335,3 L331,4"/>
-              <path class="mm-iso" pathLength="1" d="M228,0 L233,3 L236,6 L239,9 L242,12 L245,15 L249,20 L251,24 L253,28 L255,32 L256,36 L257,40 L258,44 L258,48 L259,52 L259,56 L259,60 L259,64 L259,68 L259,72 L259,76 L258,80 L258,84 L258,88 L258,92 L258,96 L258,101 L258,105 L259,109 L259,113 L260,117 L260,121 L261,125 L262,129 L264,133 L265,137 L267,141 L270,145 L273,148 L277,151 L281,154 L285,155 L289,156 L293,157 L297,157 L301,157 L305,157 L309,156 L313,155 L317,154 L321,153 L325,151 L329,150 L333,148 L337,146 L341,144 L345,141 L349,139 L353,136 L357,134 L362,131 L365,129 L370,126 L374,123 L378,121 L382,119 L386,117 L390,115 L394,114 L398,113 L402,112 L406,111 L410,111 L414,112 L418,112 L422,113 L426,114 L430,115 L434,117 L438,119 L442,121 L445,123 L450,125 L454,128 L458,131 L462,134 L465,137 L470,141 L474,144 L478,148"/>
-              <path class="mm-iso" pathLength="1" d="M480,369 L476,374 L472,378 L468,381 L464,385 L460,388 L456,391 L452,394 L448,397 L444,399"/>
-              <path class="mm-iso" pathLength="1" d="M195,400 L191,396 L188,392 L185,388 L182,384 L179,380 L177,376 L175,373 L173,369 L171,364 L169,360 L167,356 L166,352 L165,348 L164,344 L163,340 L162,336 L161,332 L161,328 L160,324 L159,320 L159,316 L158,312 L158,308 L157,304 L156,299 L155,295 L153,291 L151,287 L149,283 L146,279 L141,275 L137,273 L133,270 L129,268 L125,267 L121,265 L117,263 L112,262 L108,260 L104,258 L100,257 L96,255 L92,253 L88,251 L84,249 L80,247 L76,244 L72,242 L69,239 L64,236 L61,233 L56,229 L52,226 L48,222 L44,218 L40,213 L37,209 L34,205 L31,201 L28,197 L26,193 L24,190 L22,186 L20,182 L18,178 L16,173 L15,169 L13,165 L12,161 L11,157 L10,153 L9,149 L8,145 L8,141 L7,137 L7,133 L6,129 L6,125 L6,121 L6,117 L6,113 L6,109 L7,105 L7,101 L8,96 L9,92 L10,88 L11,84 L12,80 L13,76 L14,72 L16,68 L17,64 L19,60 L21,56 L23,52 L25,48 L28,44 L30,40 L33,36 L36,32 L39,28 L42,25 L46,20 L50,16 L54,13 L58,9 L62,6 L66,3 L70,0"/>
-              <path class="mm-iso mm-iso-idx" pathLength="1" d="M159,0 L165,1 L169,1 L173,2 L177,3 L181,4 L185,5 L189,6 L193,8 L197,9 L201,11 L205,13 L209,15 L213,18 L217,21 L221,24 L225,28 L229,32 L232,36 L235,40 L237,44 L239,48 L241,52 L242,56 L244,60 L245,64 L245,68 L246,72 L246,76 L247,80 L247,84 L248,88 L248,92 L248,96 L249,101 L249,105 L249,109 L250,113 L250,117 L251,121 L251,125 L252,129 L253,133 L254,137 L255,141 L257,145 L258,149 L260,153 L263,157 L267,161 L271,164 L275,166 L279,167 L283,168 L287,169 L291,169 L295,169 L299,168 L303,168 L307,167 L311,166 L315,165 L319,164 L323,163 L327,161 L331,160 L335,158 L339,156 L343,155 L347,153 L351,151 L355,149 L359,147 L364,146 L368,144 L372,142 L376,141 L380,140 L384,139 L388,138 L392,138 L396,137 L400,138 L404,138 L408,138 L412,139 L416,140 L420,142 L424,143 L428,145 L432,147 L436,150 L440,152 L444,155 L448,159 L452,162 L456,166 L460,170 L464,175 L467,179 L470,183 L473,187 L475,191 L478,195 L480,199"/>
-              <path class="mm-iso mm-iso-idx" pathLength="1" d="M480,320 L478,324 L476,328 L474,332 L471,336 L468,340 L465,344 L462,348 L458,352 L454,356 L450,360 L446,363 L442,367 L438,370 L434,372 L430,375 L426,377 L422,380 L418,382 L414,384 L410,386 L406,387 L402,389 L398,390 L394,392 L390,393 L386,394 L382,395 L378,396 L374,397 L370,398 L366,399 L362,400"/>
-              <path class="mm-iso mm-iso-idx" pathLength="1" d="M230,400 L226,398 L223,396 L219,393 L215,390 L211,387 L207,383 L203,378 L200,374 L197,370 L194,366 L192,362 L190,358 L189,354 L187,350 L186,346 L185,342 L184,338 L183,334 L182,330 L182,326 L182,322 L181,318 L181,314 L181,310 L181,306 L181,302 L181,297 L181,293 L181,289 L181,285 L181,281 L181,277 L180,273 L179,269 L178,265 L175,261 L172,257 L167,254 L163,252 L159,250 L155,249 L151,247 L147,246 L143,245 L139,244 L135,243 L131,242 L127,240 L123,239 L118,238 L114,236 L110,235 L107,233 L102,231 L98,229 L94,227 L91,225 L86,223 L82,220 L79,217 L74,214 L71,211 L67,207 L63,203 L59,199 L56,196 L53,191 L50,187 L47,183 L45,179 L43,175 L41,171 L39,167 L37,163 L36,159 L35,155 L34,151 L33,147 L32,143 L31,139 L31,135 L30,131 L30,127 L30,123 L30,119 L30,115 L30,111 L30,107 L31,103 L32,98 L32,94 L33,90 L34,86 L36,82 L37,78 L39,74 L40,70 L42,67 L44,63 L46,59 L49,54 L52,50 L55,46 L58,42 L62,38 L66,34 L70,30 L74,26 L78,23 L82,20 L86,18 L90,15 L94,13 L98,11 L102,9 L106,8 L110,6 L114,5 L118,4 L123,3 L127,2 L131,1 L135,1 L139,0"/>
-              <path class="mm-iso" pathLength="1" d="M145,16 L149,16 L153,16 L157,16 L161,16 L165,17 L169,18 L173,18 L177,19 L181,21 L185,22 L189,24 L193,25 L197,27 L201,30 L205,32 L209,35 L213,38 L217,42 L220,46 L224,50 L226,54 L228,58 L230,62 L232,66 L233,70 L235,74 L236,78 L237,82 L237,86 L238,90 L239,94 L239,98 L240,103 L240,107 L240,111 L241,115 L241,119 L242,123 L242,127 L243,131 L243,135 L244,139 L245,143 L246,147 L246,151 L247,155 L249,159 L250,163 L252,167 L255,171 L258,175 L263,178 L267,180 L271,181 L275,181 L279,182 L283,182 L287,181 L291,181 L295,180 L299,179 L303,178 L307,177 L311,176 L315,175 L319,174 L323,173 L327,171 L331,170 L335,168 L339,167 L343,165 L347,164 L351,163 L355,161 L359,160 L364,159 L368,158 L372,157 L376,156 L380,155 L384,155 L388,155 L392,155 L396,155 L400,156 L404,157 L408,158 L412,159 L416,161 L420,163 L424,165 L428,168 L432,171 L436,174 L439,177 L442,180 L445,183 L448,186 L452,191 L455,195 L457,199 L460,203 L462,207 L464,211 L466,215 L467,219 L469,223 L470,227 L471,231 L472,235 L473,239 L474,243 L474,247 L474,251 L475,255 L475,259 L475,263 L475,267 L474,271 L474,275 L473,279 L472,283 L472,287 L470,291 L469,295 L468,299 L466,304 L465,308 L463,312 L461,316 L458,320 L456,323 L453,328 L450,332 L446,336 L443,340 L440,343 L437,346 L432,350 L428,353 L424,356 L420,359 L416,361 L412,363 L408,365 L404,367 L400,369 L396,371 L392,372 L388,374 L384,375 L380,376 L376,378 L372,379 L368,380 L364,381 L359,382 L355,383 L351,384 L347,385 L343,386 L339,387 L335,388 L331,389 L327,390 L323,391 L319,392 L315,393 L311,393 L307,394 L303,395 L299,395 L295,396 L291,396 L287,397 L283,397 L279,397 L275,397 L271,397 L267,396 L263,396 L259,395 L255,394 L251,393 L247,392 L243,390 L239,388 L235,386 L231,384 L227,381 L223,378 L219,374 L215,370 L212,366 L209,362 L207,358 L204,354 L203,350 L201,346 L200,342 L199,338 L198,334 L197,330 L197,326 L197,322 L196,318 L196,314 L197,310 L197,306 L197,302 L198,297 L198,293 L199,289 L200,285 L201,281 L201,277 L202,273 L203,269 L203,265 L204,261 L204,257 L204,253 L203,249 L202,245 L199,241 L195,237 L191,235 L187,234 L183,233 L179,232 L175,231 L171,231 L167,230 L163,230 L159,229 L155,229 L151,228 L147,227 L143,227 L139,226 L135,225 L131,224 L127,223 L123,222 L118,220 L114,219 L111,217 L106,215 L102,213 L99,211 L94,208 L90,206 L87,203 L82,199 L78,196 L74,192 L70,187 L67,183 L64,179 L61,175 L59,171 L57,167 L55,163 L53,159 L52,155 L51,151 L49,147 L48,143 L48,139 L47,135 L46,131 L46,127 L46,123 L46,119 L46,115 L46,111 L47,107 L47,103 L48,98 L49,94 L50,90 L51,86 L53,82 L55,78 L56,74 L59,70 L61,66 L63,62 L66,58 L69,54 L72,51 L76,46 L80,43 L84,39 L88,36 L92,33 L96,31 L100,28 L104,26 L108,25 L112,23 L116,21 L121,20 L125,19 L129,18 L133,17 L137,17 L141,16 L145,16"/>
-              <path class="mm-iso" pathLength="1" d="M139,30 L143,29 L147,29 L151,29 L155,29 L159,30 L163,30 L167,31 L171,32 L175,33 L179,34 L183,35 L187,37 L191,39 L195,41 L199,44 L203,47 L207,50 L211,54 L214,58 L217,62 L219,66 L221,70 L223,74 L225,78 L226,82 L227,86 L228,90 L229,94 L230,98 L231,103 L231,107 L232,111 L232,115 L233,119 L233,123 L233,127 L234,131 L234,135 L234,139 L234,143 L235,147 L235,151 L235,155 L235,159 L235,163 L235,167 L235,171 L235,175 L235,179 L235,183 L234,187 L233,191 L232,195 L229,199 L225,203 L221,205 L217,207 L213,208 L209,209 L205,210 L201,211 L197,212 L193,212 L189,213 L185,213 L181,214 L177,214 L173,214 L169,214 L165,214 L161,214 L157,214 L153,214 L149,213 L145,213 L141,212 L137,211 L133,211 L129,209 L125,208 L121,207 L116,205 L112,203 L108,201 L104,199 L100,196 L96,194 L93,191 L88,187 L84,183 L81,179 L78,175 L75,171 L72,167 L70,164 L68,160 L66,155 L65,151 L63,147 L62,143 L61,139 L60,135 L60,131 L59,127 L59,123 L59,119 L59,115 L60,111 L60,107 L61,103 L62,98 L63,94 L64,90 L66,86 L67,82 L69,78 L71,74 L74,70 L76,67 L80,62 L83,58 L86,55 L90,52 L94,48 L98,45 L102,43 L106,40 L110,38 L114,36 L118,35 L123,33 L127,32 L131,31 L135,30 L139,30"/>
-              <path class="mm-iso" pathLength="1" d="M364,171 L368,170 L372,169 L376,169 L380,169 L384,169 L388,169 L392,170 L396,171 L400,172 L404,173 L408,175 L412,177 L416,179 L420,182 L423,185 L428,189 L432,193 L436,197 L439,201 L442,205 L444,209 L447,213 L449,217 L451,221 L452,225 L454,229 L455,233 L456,237 L457,241 L458,245 L458,249 L458,253 L459,257 L459,261 L459,265 L458,269 L458,273 L457,277 L456,281 L455,285 L454,289 L453,293 L451,297 L450,302 L448,306 L445,310 L443,314 L440,318 L438,321 L434,326 L430,330 L426,334 L422,337 L418,341 L414,344 L410,346 L406,349 L402,351 L398,353 L394,355 L390,357 L386,358 L382,360 L378,361 L374,363 L370,364 L366,365 L362,366 L357,367 L353,369 L349,370 L345,371 L341,372 L337,373 L333,374 L329,376 L325,377 L321,378 L317,379 L313,380 L309,381 L305,382 L301,382 L297,383 L293,384 L289,384 L285,384 L281,384 L277,384 L273,384 L269,384 L265,383 L261,383 L257,382 L253,381 L249,379 L245,377 L241,375 L237,373 L233,370 L229,367 L225,362 L221,358 L219,354 L217,351 L215,347 L213,342 L212,338 L211,334 L210,330 L209,326 L209,322 L209,318 L209,314 L210,310 L210,306 L211,302 L211,297 L212,293 L214,289 L215,285 L216,281 L217,277 L219,274 L221,269 L222,265 L224,261 L225,257 L227,253 L229,249 L230,245 L232,241 L233,237 L235,233 L236,229 L238,225 L239,221 L241,217 L244,213 L249,209 L253,207 L257,205 L261,203 L265,202 L269,201 L273,199 L277,198 L281,197 L285,195 L289,194 L293,193 L297,191 L301,190 L305,189 L309,187 L313,186 L317,185 L321,183 L325,182 L329,181 L333,179 L337,178 L341,177 L345,175 L349,174 L353,173 L357,172 L362,171"/>
-              <path class="mm-iso" pathLength="1" d="M137,42 L141,42 L145,41 L149,41 L153,41 L157,41 L161,42 L165,42 L169,43 L173,44 L177,46 L181,47 L185,49 L189,52 L193,54 L197,57 L200,60 L204,64 L207,68 L210,72 L213,76 L215,80 L216,84 L218,88 L219,92 L220,96 L221,101 L222,105 L223,109 L223,113 L224,117 L224,121 L224,125 L224,129 L224,133 L224,137 L224,141 L224,145 L224,149 L223,153 L223,157 L222,161 L221,165 L219,169 L218,173 L215,177 L213,180 L209,185 L205,188 L201,191 L197,193 L193,195 L189,196 L185,198 L181,199 L177,200 L173,200 L169,201 L165,201 L161,201 L157,201 L153,201 L149,201 L145,201 L141,200 L137,199 L133,198 L129,197 L125,196 L121,194 L116,192 L112,190 L108,188 L105,185 L100,182 L97,179 L93,175 L89,171 L86,167 L84,163 L81,159 L79,155 L77,151 L76,147 L74,143 L73,139 L72,135 L72,131 L71,127 L71,123 L71,119 L71,115 L72,111 L72,107 L73,103 L74,98 L75,94 L77,90 L78,86 L80,83 L82,79 L86,74 L88,71 L92,66 L96,62 L100,59 L104,55 L108,53 L112,50 L116,48 L121,47 L125,45 L129,44 L133,43 L137,42"/>
-            </g>
-            <path class="mm-area" d="M64,252 L96,226 L121,214 L150,219 L178,232 L190,258 L183,286 L160,309 L128,318 L97,307 L76,284 Z"/>
-            <path class="mm-area" d="M246,124 L272,106 L310,97 L342,104 L371,124 L374,152 L360,182 L333,196 L300,200 L272,190 L255,166 Z"/>
-            <path class="mm-area" d="M296,272 L326,256 L364,252 L395,266 L413,295 L404,327 L379,349 L343,356 L313,341 L299,310 Z"/>
-            <g class="mm-focos">
-              <circle class="mm-foco" r="2.6" cx="318" cy="214"/><circle class="mm-foco" r="2.6" cx="330" cy="220"/><circle class="mm-foco" r="2.6" cx="324" cy="230"/><circle class="mm-foco" r="2.6" cx="340" cy="212"/>
-              <circle class="mm-foco" r="2.6" cx="314" cy="226"/><circle class="mm-foco" r="2.6" cx="336" cy="234"/><circle class="mm-foco" r="2.6" cx="346" cy="224"/><circle class="mm-foco" r="2.6" cx="327" cy="240"/>
-            </g>
-            <rect class="mm-sel" x="302" y="198" width="56" height="56"/>
-            <text class="mm-lbl" x="302" y="190">ALERTA 2025-08</text>
-            <path class="mm-norte" d="M444 26l6 16-6-4-6 4z"/><text class="mm-lbl" x="441" y="58">N</text>
-            <rect class="mm-esc-a" x="24" y="372" width="40" height="4"/><rect class="mm-esc-b" x="64" y="372" width="40" height="4"/>
-            <text class="mm-lbl" x="21" y="365">0</text><text class="mm-lbl" x="61" y="365">5</text><text class="mm-lbl" x="98" y="365">10 km</text>
+          <div class="carta-bar"><span>FIG. 00 · Mapa geral de projeto REDD+</span><span aria-hidden="true">SIRGAS 2000 / UTM 22S</span></div>
+          <svg class="carta-mapa" viewBox="0 0 480 340" role="img" aria-labelledby="carta-t">
+            <title id="carta-t">Exemplo de mapa geral de projeto REDD+: a área do projeto cercada pelo cinturão de vazamento, um rio, uma estrada com desmatamento antigo ao longo dela e um alerta de desmatamento recente destacado dentro do cinturão</title>
+            <defs><pattern id="hach" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1" opacity=".5"/></pattern></defs>
+            <path class="mm-iso" pathLength="1" d="M412,300 L412,297 L411,293 L409,290 L406,287 L403,284 L399,282 L395,280 L390,279 L385,278 L380,278 L375,278 L370,279 L365,280 L361,282 L357,284 L354,287 L351,290 L349,293 L348,297 L348,300 L348,303 L349,307 L351,310 L354,313 L357,316 L361,318 L365,320 L370,321 L375,322 L380,322 L385,322 L390,321 L395,320 L399,318 L403,316 L406,313 L409,310 L411,307 L412,303 L412,300"/>
+            <path class="mm-iso" pathLength="1" d="M440,300 L439,294 L437,287 L433,281 L429,276 L422,271 L415,267 L407,264 L399,261 L389,260 L380,259 L371,260 L361,261 L353,264 L345,267 L338,271 L331,276 L327,281 L323,287 L321,294 L320,300 L321,306 L323,313 L327,319 L331,324 L338,329 L345,333 L353,336 L361,339 L371,340 L380,341 L389,340 L399,339 L407,336 L415,333 L422,329 L429,324 L433,319 L437,313 L439,306 L440,300"/>
+            <path class="mm-iso" pathLength="1" d="M468,300 L466,291 L463,282 L458,273 L451,265 L442,258 L431,252 L420,247 L407,243 L394,241 L380,240 L366,241 L353,243 L340,247 L329,252 L318,258 L309,265 L302,273 L297,282 L294,291 L292,300 L294,309 L297,318 L302,327 L309,335 L318,342 L329,348 L340,353 L353,357 L366,359 L380,360 L394,359 L407,357 L420,353 L431,348 L442,342 L451,335 L458,327 L463,318 L466,309 L468,300"/>
+            <path class="mm-iso" pathLength="1" d="M452,60 L452,57 L451,53 L449,50 L446,47 L443,44 L439,42 L435,40 L430,39 L425,38 L420,38 L415,38 L410,39 L405,40 L401,42 L397,44 L394,47 L391,50 L389,53 L388,57 L388,60 L388,63 L389,67 L391,70 L394,73 L397,76 L401,78 L405,80 L410,81 L415,82 L420,82 L425,82 L430,81 L435,80 L439,78 L443,76 L446,73 L449,70 L451,67 L452,63 L452,60"/>
+            <path class="mm-iso" pathLength="1" d="M474,60 L474,54 L472,49 L469,43 L464,38 L459,34 L452,30 L445,27 L437,25 L429,23 L420,23 L411,23 L403,25 L395,27 L388,30 L381,34 L376,38 L371,43 L368,49 L366,54 L366,60 L366,66 L368,71 L371,77 L376,82 L381,86 L388,90 L395,93 L403,95 L411,97 L420,97 L429,97 L437,95 L445,93 L452,90 L459,86 L464,82 L469,77 L472,71 L474,66 L474,60"/>
+            <path class="mm-iso" pathLength="1" d="M496,60 L496,52 L493,44 L488,36 L482,29 L474,23 L465,18 L455,14 L444,11 L432,9 L420,8 L408,9 L396,11 L385,14 L375,18 L366,23 L358,29 L352,36 L347,44 L344,52 L344,60 L344,68 L347,76 L352,84 L358,91 L366,97 L375,102 L385,106 L396,109 L408,111 L420,112 L432,111 L444,109 L455,106 L465,102 L474,97 L482,91 L488,84 L493,76 L496,68 L496,60"/>
+            <path class="mm-iso" pathLength="1" d="M92,150 L92,147 L91,143 L89,140 L86,137 L83,134 L79,132 L75,130 L70,129 L65,128 L60,128 L55,128 L50,129 L45,130 L41,132 L37,134 L34,137 L31,140 L29,143 L28,147 L28,150 L28,153 L29,157 L31,160 L34,163 L37,166 L41,168 L45,170 L50,171 L55,172 L60,172 L65,172 L70,171 L75,170 L79,168 L83,166 L86,163 L89,160 L91,157 L92,153 L92,150"/>
+            <path class="mm-iso" pathLength="1" d="M117,150 L117,144 L114,138 L111,132 L106,127 L100,122 L94,119 L86,115 L78,113 L69,112 L60,111 L51,112 L42,113 L34,115 L26,119 L20,122 L14,127 L9,132 L6,138 L3,144 L3,150 L3,156 L6,162 L9,168 L14,173 L20,178 L26,181 L34,185 L42,187 L51,188 L60,189 L69,188 L78,187 L86,185 L94,181 L100,178 L106,173 L111,168 L114,162 L117,156 L117,150"/>
+            <path class="mm-iso" pathLength="1" d="M142,150 L141,141 L138,133 L133,125 L126,117 L118,111 L108,105 L97,100 L85,97 L73,95 L60,94 L47,95 L35,97 L23,100 L12,105 L2,111 L-6,117 L-13,125 L-18,133 L-21,141 L-22,150 L-21,159 L-18,167 L-13,175 L-6,183 L2,189 L12,195 L23,200 L35,203 L47,205 L60,206 L73,205 L85,203 L97,200 L108,195 L118,189 L126,183 L133,175 L138,167 L141,159 L142,150"/>
+            <path class="mm-lb" d="M109,192 L127,233 L155,261 L187,279 L203,282 L248,272 L270,262 L318,257 L356,245 L367,239 L393,212 L402,188 L395,143 L370,112 L358,102 L335,93 L289,45 L267,37 L198,36 L177,44 L150,80 L142,110 L122,141 L111,168 L109,192 Z M159,160 L182,125 L186,101 L203,77 L235,77 L265,79 L311,128 L338,139 L356,160 L360,186 L340,206 L310,215 L285,220 L261,221 L237,231 L204,240 L179,226 L159,207 L150,184 L159,160 Z" fill-rule="evenodd"/>
+            <path class="mm-lb-borda" d="M111,168 L109,192 L127,233 L155,261 L187,279 L203,282 L248,272 L270,262 L318,257 L356,245 L367,239 L393,212 L402,188 L395,143 L370,112 L358,102 L335,93 L289,45 L267,37 L198,36 L177,44 L150,80 L142,110 L122,141 L111,168 Z"/>
+            <path class="mm-pa" d="M150,184 L159,207 L179,226 L204,240 L237,231 L261,221 L285,220 L310,215 L340,206 L360,186 L356,160 L338,139 L311,128 L265,79 L235,77 L203,77 L186,101 L182,125 L159,160 L150,184 Z"/>
+            <path class="mm-rio" d="M0,70 L60,92 L120,84 L175,120 L205,175 L260,205 L330,214 L400,250 L480,262"/>
+            <path class="mm-estrada" d="M105,340 L128,300 L150,268 L190,246 L214,228"/>
+            <path class="mm-desm-antigo" d="M105,312 L98,316 L93,318 L86,320 L81,315 L77,308 L85,303 L94,302 L101,306 L105,312 Z"/>
+            <path class="mm-desm-antigo" d="M135,322 L133,325 L129,328 L123,329 L121,324 L120,320 L125,318 L130,313 L133,318 L135,322 Z"/>
+            <path class="mm-desm-antigo" d="M78,282 L80,289 L72,290 L64,291 L60,285 L59,279 L66,277 L72,274 L78,277 L78,282 Z"/>
+            <path class="mm-desm-antigo" d="M160,300 L156,304 L151,307 L147,304 L143,302 L143,298 L147,296 L152,292 L156,296 L160,300 Z"/>
+            <path class="mm-desm-antigo" d="M127,276 L124,280 L119,282 L114,281 L111,278 L113,275 L115,271 L119,271 L123,273 L127,276 Z"/>
+            <path class="mm-desm-antigo" d="M46,318 L49,324 L41,324 L35,325 L33,320 L29,315 L35,311 L41,313 L49,312 L46,318 Z"/>
+            <path class="mm-desm-recente" d="M184,238 L182,242 L177,243 L174,241 L172,239 L169,236 L173,234 L177,234 L182,234 L184,238 Z"/>
+            <path class="mm-desm-recente" d="M210,250 L209,253 L206,254 L203,253 L201,251 L202,249 L202,246 L206,246 L209,247 L210,250 Z"/>
+            <path class="mm-desm-recente" d="M387,106 L387,110 L383,109 L379,110 L378,107 L378,105 L378,100 L383,101 L386,103 L387,106 Z"/>
+            <rect class="mm-sel" x="159" y="223" width="34" height="30"/>
+            <text class="mm-rot mm-rot-pa" x="250" y="158" text-anchor="middle">Área do projeto</text>
+            <text class="mm-rot mm-rot-lb" x="250" y="40" text-anchor="middle">Cinturão de vazamento</text>
+            <text class="mm-rot mm-rot-rio" x="22" y="64">Rio</text>
+            <text class="mm-rot" x="14" y="266">Desmatamento antigo</text>
+            <text class="mm-rot" x="150" y="318">Estrada</text>
+            <text class="mm-rot mm-rot-alerta" x="159" y="218">Alerta 08/2025</text>
+            <g class="mm-norte" transform="translate(448 22)"><path class="mm-norte-a" d="M0 0l7 19-7-5z"/><path class="mm-norte-b" d="M0 0l-7 19 7-5z"/><text class="mm-n" x="0" y="34" text-anchor="middle">N</text></g>
+            <g class="mm-escala" transform="translate(372 318)"><rect class="mm-esc-a" x="0" y="0" width="40" height="4"/><rect class="mm-esc-b" x="40" y="0" width="40" height="4"/><text class="mm-lbl" x="0" y="-5" text-anchor="middle">0</text><text class="mm-lbl" x="40" y="-5" text-anchor="middle">5</text><text class="mm-lbl" x="80" y="-5" text-anchor="middle">10 km</text></g>
           </svg>
-          <figcaption class="carta-leg"><span class="lg lg-area">Área de projeto</span><span class="lg lg-foco">Foco/alerta</span><span class="lg lg-sel">Mudança detectada</span><span class="selo">Dados sintéticos</span></figcaption>
+          <figcaption class="carta-leg">
+            <span class="lg lg-pa">Área do projeto</span><span class="lg lg-lb">Cinturão de vazamento</span>
+            <span class="lg lg-antigo">Desmatamento até 2020</span><span class="lg lg-recente">Desmatamento 2021–2025</span>
+            <span class="selo">Exemplo · dados sintéticos</span>
+          </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- INDICADORES ---------------------------------------------------------->
+    <!-- TRAJETÓRIA ----------------------------------------------------------->
     <section class="sec kpis" aria-labelledby="kpi-t">
       <div class="wrap">
-        <h2 id="kpi-t" class="rotulo">§ 01 · Leituras dos projetos · 13 projetos com código e demo</h2>
+        <h2 id="kpi-t" class="rotulo">§ 01 · Trajetória</h2>
         <ul class="kpi-grid">
-          <li class="kpi" data-reveal><a href="#p10">
-            <span class="kpi-lbl">Estoque de carbono estimado</span>
-            <span class="num" aria-hidden="true" data-count="36.8" data-dec="1">36,8</span><span class="sr-only">36,8 milhões de toneladas de CO2 equivalente, mais ou menos 3,6%</span>
-            <span class="un" aria-hidden="true">Mt CO<sub>2</sub>e · ±3,6%</span><span class="kpi-ref">FIG. 10</span></a></li>
-          <li class="kpi d1" data-reveal><a href="#p09">
-            <span class="kpi-lbl">Alertas consolidados</span>
-            <span class="num" aria-hidden="true"><span data-count="272">272</span><svg class="i i-kpi"><use href="#i-arrow"/></svg><span data-count="149">149</span></span><span class="sr-only">272 alertas viram 149 eventos</span>
-            <span class="un" aria-hidden="true">alertas viram eventos</span><span class="kpi-ref">FIG. 09</span></a></li>
-          <li class="kpi d2" data-reveal><a href="#p11">
-            <span class="kpi-lbl">Área elegível para ARR</span>
-            <span class="num" aria-hidden="true" data-count="60.8" data-dec="1">60,8</span><span class="sr-only">60,8 mil hectares elegíveis de 160 mil</span>
-            <span class="un" aria-hidden="true">mil ha de 160 mil</span><span class="barra" aria-hidden="true"><i></i></span><span class="kpi-ref">FIG. 11</span></a></li>
-          <li class="kpi d3" data-reveal><a href="#p13">
-            <span class="kpi-lbl">Lotes rastreados (EUDR)</span>
-            <span class="num" aria-hidden="true" data-count="159">159</span><span class="sr-only">159 lotes rastreados; 62 que passavam no fornecedor direto foram barrados pela cadeia indireta</span>
-            <span class="un" aria-hidden="true"><b class="alerta">62 barrados</b> só na cadeia indireta</span><span class="kpi-ref">FIG. 13</span></a></li>
+          <li class="kpi" data-reveal><div class="kpi-in">
+            <span class="kpi-lbl">Anos em meio ambiente, ESG e carbono</span>
+            <span class="num" aria-hidden="true"><span data-count="8">8</span>+</span><span class="sr-only">Mais de 8 anos</span>
+            <span class="un">Engenharia ambiental · MBA em ESG</span></div></li>
+          <li class="kpi d1" data-reveal><div class="kpi-in">
+            <span class="kpi-lbl">Projetos REDD+ desenvolvidos</span>
+            <span class="num" aria-hidden="true"><span data-count="25">25</span>+</span><span class="sr-only">Mais de 25 projetos</span>
+            <span class="un">Verra e Cercarbono</span></div></li>
+          <li class="kpi d2" data-reveal><div class="kpi-in">
+            <span class="kpi-lbl">Projetos REDD aprovados</span>
+            <span class="num" aria-hidden="true" data-count="6">6</span><span class="sr-only">Contribuí para a aprovação de 6 projetos REDD em um ano</span>
+            <span class="un">em um ano, com minha atuação técnica</span></div></li>
+          <li class="kpi d3" data-reveal><div class="kpi-in">
+            <span class="kpi-lbl">Projeto premiado em que atuei</span>
+            <span class="num" aria-hidden="true">2025</span><span class="sr-only">2025</span>
+            <span class="un">Nature-Based Initiative of the Year · Environmental Finance</span></div></li>
         </ul>
-        <p class="nota"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Valores de projetos demonstrativos, calculados com <strong>dados sintéticos</strong>.</span></p>
       </div>
     </section>
 
@@ -140,7 +149,7 @@
         <header class="sec-head">
           <p class="rotulo">§ 02 · Pranchas</p>
           <h2 id="proj-t">Do alerta ao <em>crédito</em>: quatro estudos de caso</h2>
-          <p class="sec-lead">Cada projeto tem código aberto e uma demo, relatório ou caderno de mapas para abrir no navegador.</p>
+          <p class="sec-lead">Código aberto e demo em cada projeto, com dados sintéticos.</p>
         </header>
 
         <div class="bento">
@@ -151,11 +160,11 @@
                 <h3>Biomassa e estoque de carbono</h3>
                 <p class="res"><span class="sel" aria-hidden="true"></span><span class="res-num">36,8</span><span>Mt CO<sub>2</sub>e</span><span class="res-inc">±3,6% (IC 90%)</span></p>
                 <dl class="ppr">
-                  <div><dt>Problema</dt><dd>Estimar o estoque de carbono da área com incerteza conhecida.</dd></div>
-                  <div><dt>Método</dt><dd>Inventário florestal com a alometria de Chave et al. (2014), incerteza por estrato e validação de um mapa de biomassa de satélite.</dd></div>
-                  <div><dt>Resultado</dt><dd>36,8 Mt CO<sub>2</sub>e ±3,6%; o mapa bruto subestimava a floresta densa em 18%.</dd></div>
+                  <div><dt>Desafio</dt><dd>Estimar o estoque de carbono com incerteza conhecida.</dd></div>
+                  <div><dt>Método</dt><dd>Inventário florestal (Chave et al. 2014) e validação de mapa de satélite.</dd></div>
+                  <div><dt>Resultado</dt><dd>36,8 Mt CO<sub>2</sub>e ±3,6%.</dd></div>
                 </dl>
-                <p class="tags">rasterio · SciPy · Inventário florestal · Carbono</p>
+                <p class="tags">rasterio · SciPy · Inventário florestal</p>
                 <p class="links"><a class="lk-demo" href="demos/carbono.html">Mapa de carbono <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a class="lk-cod" href="https://github.com/ailtoncastro22/10-biomassa-estoque-carbono">Código<span class="sr-only"> de Biomassa e estoque de carbono</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
               </div>
               <figure class="frame frame-sq">
@@ -177,11 +186,11 @@
               <text x="30" y="54" text-anchor="middle">Indireto</text><text x="150" y="54" text-anchor="middle">Direto</text><text x="279" y="54" text-anchor="end">Frigorífico</text>
             </svg>
             <dl class="ppr">
-              <div><dt>Problema</dt><dd>Provar origem livre de desmatamento além do fornecedor direto.</dd></div>
-              <div><dt>Método</dt><dd>GTAs reconstroem a cadeia até os indiretos; cada estabelecimento é ligado ao CAR, e o imóvel é cruzado com desmatamento pós-2020, embargos, TI/UC e situação do cadastro.</dd></div>
-              <div><dt>Resultado</dt><dd>62 lotes "conformes" no fornecedor direto vinham de imóvel bloqueado.</dd></div>
+              <div><dt>Desafio</dt><dd>Provar origem sem desmatamento além do fornecedor direto.</dd></div>
+              <div><dt>Método</dt><dd>GTAs reconstroem a cadeia; cada imóvel é cruzado com CAR, desmatamento e embargos.</dd></div>
+              <div><dt>Resultado</dt><dd>62 lotes barrados só na cadeia indireta.</dd></div>
             </dl>
-            <p class="tags">GeoPandas · EUDR · CAR/GTA · Rastreabilidade</p>
+            <p class="tags">GeoPandas · EUDR · CAR/GTA</p>
             <p class="links"><a class="lk-demo" href="demos/eudr_lotes.html">Consultar lotes <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a class="lk-cod" href="https://github.com/ailtoncastro22/13-eudr-rastreabilidade-bovinos">Código<span class="sr-only"> de EUDR</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
           </article>
 
@@ -195,11 +204,11 @@
               <rect class="viz-b" x="0" y="26" width="149" height="14" rx="2"/><text x="155" y="37">149</text>
             </svg>
             <dl class="ppr">
-              <div><dt>Problema</dt><dd>O mesmo desmatamento aparece em 2 ou 3 fontes (DETER, GLAD, MapBiomas) e somar tudo infla a área.</dd></div>
-              <div><dt>Método</dt><dd>Consolidação espacial por mês em GeoPandas, zonas de 10 e 20 km, mapa, KML e relatório priorizado.</dd></div>
-              <div><dt>Resultado</dt><dd>272 alertas viram 149 eventos para checagem.</dd></div>
+              <div><dt>Desafio</dt><dd>A mesma área aparece em até 3 fontes de alerta.</dd></div>
+              <div><dt>Método</dt><dd>Consolidação espacial mensal, com mapa, KML e relatório.</dd></div>
+              <div><dt>Resultado</dt><dd>272 alertas viram 149 eventos.</dd></div>
             </dl>
-            <p class="tags">GeoPandas · REDD+ · KML · Automação</p>
+            <p class="tags">GeoPandas · REDD+ · KML</p>
             <p class="links"><a class="lk-demo" href="demos/relatorio_alertas_2025-08.html">Relatório de exemplo <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a class="lk-cod" href="https://github.com/ailtoncastro22/09-monitoramento-alertas-desmatamento">Código<span class="sr-only"> de Monitoramento de alertas</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
           </article>
 
@@ -216,13 +225,13 @@
                   <rect class="viz-a" x="0" y="48" width="75" height="13" rx="2"/><text x="81" y="58">80,0 mil · fora de UC/TI e APP</text>
                   <rect class="viz-b" x="0" y="72" width="57" height="13" rx="2"/><text x="63" y="82">60,8 mil · CAR ativo, manchas de 50+ ha</text>
                 </svg>
-                <p class="tags">rasterio · MapBiomas · CAR · Multicritério</p>
+                <p class="tags">rasterio · MapBiomas · CAR</p>
                 <p class="links"><a class="lk-demo" href="demos/arr.html">Mapa de prospecção <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a class="lk-cod" href="https://github.com/ailtoncastro22/11-viabilidade-areas-restauracao">Código<span class="sr-only"> de Viabilidade ARR</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
               </div>
               <dl class="ppr">
-                <div><dt>Problema</dt><dd>Onde restaurar com elegibilidade comprovável para crédito ARR.</dd></div>
-                <div><dt>Método</dt><dd>Funil de elegibilidade (10 anos sem floresta, UC/TI, APP, CAR ativo) e análise multicritério em raster para ranquear imóveis.</dd></div>
-                <div><dt>Resultado</dt><dd>60,8 mil ha elegíveis de 160 mil; 48 imóveis com 300 ha ou mais.</dd></div>
+                <div><dt>Desafio</dt><dd>Onde restaurar com elegibilidade comprovável.</dd></div>
+                <div><dt>Método</dt><dd>Funil de elegibilidade e análise multicritério em raster.</dd></div>
+                <div><dt>Resultado</dt><dd>60,8 mil ha elegíveis; 48 imóveis com 300 ha ou mais.</dd></div>
               </dl>
             </div>
           </article>
