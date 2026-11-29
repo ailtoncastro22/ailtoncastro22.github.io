@@ -28,6 +28,7 @@ MINIATURAS = {  # nome: (figura de origem, recorte em fração da imagem ou None
     "14-due-diligence": ("14-due-diligence-socioambiental/outputs/mapa_carteira.png", None),
     "15-redd": ("15-avaliacao-areas-redd/outputs/mapa_risco.png", MAPA_A4),
     "16-previabilidade": ("16-previabilidade-carbono/outputs/mapa_aptidao.png", MAPA_A4),
+    "17-carteira-redd": ("17-painel-carteira-redd/outputs/painel_previa.png", (0.03, 0.27, 0.97, 0.93)),
 }
 
 

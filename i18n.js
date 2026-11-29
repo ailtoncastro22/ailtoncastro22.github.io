@@ -43,7 +43,7 @@
     "kpi.premio.un": "I worked on it: winner of the Nature-Based Initiative of the Year award (Environmental Finance)",
     "proj.rotulo": "02 · Projects",
     "proj.h2": "Projects that show how I <em>work</em>",
-    "proj.lead": "16 hands-on projects with open-source code, almost all with a demo that runs in the browser. The data is fictitious, created for the examples, and the demos are in Portuguese.",
+    "proj.lead": "17 hands-on projects with open-source code, almost all with a demo that runs in the browser. The data is fictitious, created for the examples, and the demos are in Portuguese.",
     "filtro.titulo": "Filter by area",
     "filtro.aria": "Filter projects by area",
     "filtro.todos": "All",

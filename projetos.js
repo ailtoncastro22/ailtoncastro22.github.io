@@ -7,7 +7,7 @@ const GITHUB = "https://github.com/ailtoncastro22";
 window.PROJETOS = [
   {
     id: "01",
-    ordem: 11,
+    ordem: 12,
     titulo: "Análise de Vendas de Varejo",
     titulo_en: "Retail Sales Analysis",
     area: "Dados",
@@ -27,7 +27,7 @@ window.PROJETOS = [
   },
   {
     id: "02",
-    ordem: 14,
+    ordem: 15,
     titulo: "Dashboard Financeiro",
     titulo_en: "Financial Dashboard",
     area: "BI",
@@ -47,7 +47,7 @@ window.PROJETOS = [
   },
   {
     id: "03",
-    ordem: 12,
+    ordem: 13,
     titulo: "Análise de E-commerce com SQL",
     titulo_en: "E-commerce Analysis with SQL",
     area: "Dados",
@@ -67,7 +67,7 @@ window.PROJETOS = [
   },
   {
     id: "04",
-    ordem: 8,
+    ordem: 9,
     titulo: "Mapa de Desmatamento por Município",
     titulo_en: "Deforestation Map by Municipality",
     area: "Geo",
@@ -87,7 +87,7 @@ window.PROJETOS = [
   },
   {
     id: "05",
-    ordem: 9,
+    ordem: 10,
     titulo: "Queimadas em Áreas Protegidas",
     titulo_en: "Wildfires in Protected Areas",
     area: "Geo",
@@ -107,7 +107,7 @@ window.PROJETOS = [
   },
   {
     id: "06",
-    ordem: 15,
+    ordem: 16,
     titulo: "Relatório Mensal Automático",
     titulo_en: "Automated Monthly Report",
     area: "Automação/IA",
@@ -127,7 +127,7 @@ window.PROJETOS = [
   },
   {
     id: "07",
-    ordem: 16,
+    ordem: 17,
     titulo: "Avaliações de Clientes com IA",
     titulo_en: "Customer Reviews with AI",
     area: "Automação/IA",
@@ -147,7 +147,7 @@ window.PROJETOS = [
   },
   {
     id: "08",
-    ordem: 13,
+    ordem: 14,
     titulo: "Organização de Dados (ETL)",
     titulo_en: "Data Organization (ETL)",
     area: "Dados",
@@ -167,7 +167,7 @@ window.PROJETOS = [
   },
   {
     id: "09",
-    ordem: 6,
+    ordem: 7,
     titulo: "Monitoramento Mensal de Desmatamento",
     titulo_en: "Monthly Deforestation Monitoring",
     area: "Geo",
@@ -207,7 +207,7 @@ window.PROJETOS = [
   },
   {
     id: "11",
-    ordem: 7,
+    ordem: 8,
     titulo: "Onde Reflorestar",
     titulo_en: "Where to Reforest",
     area: "Geo",
@@ -227,7 +227,7 @@ window.PROJETOS = [
   },
   {
     id: "12",
-    ordem: 10,
+    ordem: 11,
     titulo: "Comunidades Vizinhas e Caderno de Mapas",
     titulo_en: "Nearby Communities and Map Book",
     area: "Geo",
@@ -247,7 +247,7 @@ window.PROJETOS = [
   },
   {
     id: "13",
-    ordem: 5,
+    ordem: 6,
     titulo: "Carne sem Desmatamento para a Europa",
     titulo_en: "Deforestation-Free Beef for Europe",
     area: "Geo",
@@ -301,6 +301,9 @@ window.PROJETOS = [
     alt: "Mapa de risco de desmatamento em tons de amarelo a vermelho, com três áreas candidatas a REDD+, terra indígena e unidade de conservação",
     alt_en: "Deforestation risk map in shades from yellow to red, with three candidate REDD+ areas, an Indigenous land and a protected area",
     repo: `${GITHUB}/15-avaliacao-areas-redd`,
+    demo: "demos/redd.html",
+    demoTexto: "Simular créditos",
+    demoTexto_en: "Simulate credits (PT)",
   },
   {
     id: "16",
@@ -321,5 +324,25 @@ window.PROJETOS = [
     demo: "demos/previabilidade.html",
     demoTexto: "Relatório de exemplo",
     demoTexto_en: "Sample report (PT)",
+  },
+  {
+    id: "17",
+    ordem: 5,
+    titulo: "Painel da Carteira REDD+",
+    titulo_en: "REDD+ Portfolio Dashboard",
+    area: "BI",
+    resumo: "Acompanha 6 projetos de carbono num só painel: desmatamento contra a linha de base, créditos emitidos e vendidos, alertas de campo, marcos atrasados e o que pede atenção no mês.",
+    resumo_en: "Tracks 6 carbon projects in one dashboard: deforestation against the baseline, credits issued and sold, field alerts, overdue milestones and what needs attention this month.",
+    tags: ["Python","Chart.js","Leaflet","Carbono"],
+    tags_en: ["Python","Chart.js","Leaflet","Carbon"],
+    imagem: "img/17-carteira-redd.webp",
+    w: 640,
+    h: 380,
+    alt: "Painel com indicadores da carteira de projetos REDD+, mapa dos projetos e lista de pontos de atenção",
+    alt_en: "Dashboard with REDD+ portfolio indicators, a map of the projects and a list of issues needing attention",
+    repo: `${GITHUB}/17-painel-carteira-redd`,
+    demo: "demos/carteira_redd.html",
+    demoTexto: "Abrir o painel",
+    demoTexto_en: "Open the dashboard (PT)",
   },
 ];
