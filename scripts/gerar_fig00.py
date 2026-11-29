@@ -68,11 +68,11 @@ partes = [
     f'<rect class="mm-sel" x="{ax - 17}" y="{ay - 15}" width="34" height="30"/>',
     # rótulos no mapa (halo via CSS paint-order)
     '<text class="mm-rot mm-rot-pa" x="250" y="158" text-anchor="middle">Área do projeto</text>',
-    '<text class="mm-rot mm-rot-lb" x="250" y="40" text-anchor="middle">Cinturão de vazamento</text>',
+    '<text class="mm-rot mm-rot-lb" x="250" y="40" text-anchor="middle">Entorno monitorado</text>',
     '<text class="mm-rot mm-rot-rio" x="22" y="64">Rio</text>',
     '<text class="mm-rot" x="14" y="266">Desmatamento antigo</text>',
     '<text class="mm-rot" x="150" y="318">Estrada</text>',
-    f'<text class="mm-rot mm-rot-alerta" x="{ax - 17}" y="{ay - 20}">Alerta 08/2025</text>',
+    f'<text class="mm-rot mm-rot-alerta" x="{ax - 17}" y="{ay - 20}">Desmatamento novo</text>',
     # norte (mesmo desenho em todo o site e nas demos)
     '<g class="mm-norte" transform="translate(448 22)"><path class="mm-norte-a" d="M0 0l7 19-7-5z"/><path class="mm-norte-b" d="M0 0l-7 19 7-5z"/><text class="mm-n" x="0" y="34" text-anchor="middle">N</text></g>',
     # escala

@@ -23,10 +23,10 @@
 <path class="mm-desm-recente" d="M387,106 L387,110 L383,109 L379,110 L378,107 L378,105 L378,100 L383,101 L386,103 L387,106 Z"/>
 <rect class="mm-sel" x="159" y="223" width="34" height="30"/>
 <text class="mm-rot mm-rot-pa" x="250" y="158" text-anchor="middle">Área do projeto</text>
-<text class="mm-rot mm-rot-lb" x="250" y="40" text-anchor="middle">Cinturão de vazamento</text>
+<text class="mm-rot mm-rot-lb" x="250" y="40" text-anchor="middle">Entorno monitorado</text>
 <text class="mm-rot mm-rot-rio" x="22" y="64">Rio</text>
 <text class="mm-rot" x="14" y="266">Desmatamento antigo</text>
 <text class="mm-rot" x="150" y="318">Estrada</text>
-<text class="mm-rot mm-rot-alerta" x="159" y="218">Alerta 08/2025</text>
+<text class="mm-rot mm-rot-alerta" x="159" y="218">Desmatamento novo</text>
 <g class="mm-norte" transform="translate(448 22)"><path class="mm-norte-a" d="M0 0l7 19-7-5z"/><path class="mm-norte-b" d="M0 0l-7 19 7-5z"/><text class="mm-n" x="0" y="34" text-anchor="middle">N</text></g>
 <g class="mm-escala" transform="translate(372 318)"><rect class="mm-esc-a" x="0" y="0" width="40" height="4"/><rect class="mm-esc-b" x="40" y="0" width="40" height="4"/><text class="mm-lbl" x="0" y="-5" text-anchor="middle">0</text><text class="mm-lbl" x="40" y="-5" text-anchor="middle">5</text><text class="mm-lbl" x="80" y="-5" text-anchor="middle">10 km</text></g>

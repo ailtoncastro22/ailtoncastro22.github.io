@@ -280,6 +280,7 @@ html:not(.js) .filtros,html:not(.js) .tema,html:not(.js) .copiar{display:none}
 
 /* ---------- ÍNDICE ---------- */
 .indice{margin-block-start:var(--s8)}
+.indice-principal{margin-block-start:0}
 .indice-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s4);margin-block-end:var(--s5)}
 .filtros{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .filtros button{display:inline-flex;align-items:center;gap:.5rem;min-block-size:44px;padding:0 1rem;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:transparent;color:var(--ink);font:500 var(--fs-sm) var(--f-text);cursor:pointer;transition:background-color .16s,color .16s}
@@ -307,7 +308,7 @@ html:not(.js) .filtros,html:not(.js) .tema,html:not(.js) .copiar{display:none}
 .area-ia{color:var(--c-ia)}
 .ficha-p .meta{margin-block-end:var(--s2)}
 .ficha-p h4{font-size:1.2rem;line-height:1.25;margin-block-end:var(--s2)}
-.resumo{color:var(--muted);font-size:.95rem;margin:0 0 var(--s2);display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.resumo{color:var(--muted);font-size:.95rem;margin:0 0 var(--s2)}
 .tags{margin:0;text-transform:none;letter-spacing:.02em}
 .links{display:flex;flex-wrap:wrap;gap:0 var(--s4);margin:0}
 .links a{display:inline-flex;align-items:center;gap:.35rem;min-block-size:44px;font:600 var(--fs-sm) var(--f-mono);text-decoration:none}

@@ -79,6 +79,7 @@
 
   // ---------- 6 e 7. Índice de projetos e filtros ----------
   const CLASSE = { "Geo": "geo", "Dados": "dados", "BI": "bi", "Automação/IA": "ia" };
+  const ROTULO = { "Geo": "Mapas e meio ambiente", "Dados": "Análise de dados", "BI": "Dashboards", "Automação/IA": "Automação e IA" };
   const lista = $("#lista");
   const projetos = (Array.isArray(window.PROJETOS) ? window.PROJETOS : [])
     .filter((p) => p && typeof p === "object")
@@ -93,7 +94,7 @@
     return `<li class="ficha-p" data-area="${esc(p.area)}" id="idx-${id}"><article>
       <figure class="frame frame-mini"><div class="frame-miolo">${img ? `<img src="${img}" width="${+p.w || 4}" height="${+p.h || 3}" alt="${esc(p.alt || "")}" loading="lazy" decoding="async">` : ""}</div></figure>
       <div class="fp-txt">
-        <p class="meta"><span class="area area-${CLASSE[p.area] || "geo"}">${esc(p.area)}</span><span class="fig">${id} / ${total}</span></p>
+        <p class="meta"><span class="area area-${CLASSE[p.area] || "geo"}">${esc(ROTULO[p.area] || p.area)}</span><span class="fig">${id} / ${total}</span></p>
         <h4>${esc(p.titulo)}</h4>
         <p class="resumo">${esc(p.resumo)}</p>
         <p class="tags">${tags}</p>
@@ -118,7 +119,7 @@
       botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       itens.forEach((li) => { li.hidden = area !== "todos" && li.dataset.area !== area; });
     });
-    if (status) status.textContent = area === "todos" ? `${n} projetos` : `${n} projeto${n === 1 ? "" : "s"} de ${area}`;
+    if (status) status.textContent = area === "todos" ? `${n} projetos` : `${n} projeto${n === 1 ? "" : "s"} em ${ROTULO[area] || area}`;
   }));
 
   // ---------- 8. Copiar e-mail ----------
