@@ -4,6 +4,11 @@ Para cada página, junta o dicionário comum (i18n-demos/_comum.json) com o da p
 e insere no <head>, logo depois das bibliotecas, o motor scripts/demo-i18n.js. Pode rodar quantas vezes quiser:
 o bloco anterior é substituído. Rode de novo sempre que copiar uma versão nova de uma demo para o site.
 
+Também faz a demo seguir o tema escolhido no site (botão claro/escuro, salvo em localStorage "tema"). Sem isso
+a demo só obedece ao tema do sistema e abre escura mesmo com o site no claro. Um script no início do <head>
+põe data-theme no <html>, e o CSS escuro passa a valer com :root[data-theme=dark] ou, sem escolha salva,
+com o tema do sistema.
+
 Uso (na pasta PORTIFOLIO):  python site-portfolio/scripts/traduzir_demos.py
 """
 import json
@@ -16,6 +21,20 @@ DIC = SITE / "i18n-demos"
 # páginas cujo texto já vem pronto do Python, com números escritos em pt-BR
 ESTATICAS = {"previabilidade", "relatorio_alertas_2025-08", "mapa_desmatamento", "mapa_focos"}
 BLOCO = re.compile(r'<script id="i18n-demos">.*?</script>\n?', re.S)
+TEMA_BLOCO = re.compile(r'\n?<script id="tema-demos">.*?</script>\n?', re.S)
+TEMA_JS = ('<script id="tema-demos">try{var t=localStorage.getItem("tema");'
+           'if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>\n')
+# o bloco escuro gerado pelas demos: @media (prefers-color-scheme:dark){:root{...}}
+ESCURO = re.compile(r'@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{([^{}]*)\}\s*\}')
+
+
+def aplicar_tema(html):
+    """Escuro = escolha salva no site ou, sem escolha, o tema do sistema. Pode rodar várias vezes."""
+    html = TEMA_BLOCO.sub("", html)
+    html = ESCURO.sub(lambda m: "@media (prefers-color-scheme:dark){:root:not([data-theme=light]){" + m.group(1) + "}}"
+                      ":root[data-theme=dark]{" + m.group(1) + "}", html)
+    pos = html.index(">", html.index("<head")) + 1
+    return html[:pos] + "\n" + TEMA_JS + html[pos:].lstrip("\n")
 
 
 def carregar(nome):
@@ -35,7 +54,8 @@ def main():
         cab = html[:html.index("</head>")]
         libs = list(re.finditer(r"<script[^>]+src=[^>]*>\s*</script>\s*\n?", cab))
         pos = libs[-1].end() if libs else html.index(">", html.index("<head")) + 1
-        html = html[:pos] + ("\n" if not libs else "") + bloco + html[pos:]
+        html = html[:pos] + bloco + html[pos:]
+        html = aplicar_tema(html)
         pag.write_text(html, encoding="utf-8")
         print(f"{pag.parent.name}/{pag.name}: {len(dic)} traduções")
 
