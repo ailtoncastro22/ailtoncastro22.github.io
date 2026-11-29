@@ -1,70 +1,141 @@
-const grade = document.getElementById("grade");
+// Portfólio "Atlas de Campo". Sem dependências; compatível com a CSP (sem eval, sem style="" em strings).
+(() => {
+  const raiz = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const comTransicao = (fn) => (document.startViewTransition && !reduzido ? document.startViewTransition(fn) : fn());
 
-// Escapa para texto E para atributos entre aspas (inclui " e ', que textContent→innerHTML não escapa).
-const ENTIDADES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-function escapar(t) {
-  const s = typeof t === "string" || typeof t === "number" ? String(t) : "";
-  return s.replace(/[&<>"']/g, (c) => ENTIDADES[c]);
-}
-
-// Aceita só links http(s) ou caminhos relativos; bloqueia javascript:, data:, vbscript: etc.
-function urlSegura(u) {
-  if (typeof u !== "string" || !u.trim()) return null;
-  try {
-    const { protocol } = new URL(u, "https://base.invalid/");
-    return protocol === "https:" || protocol === "http:" ? escapar(u.trim()) : null;
-  } catch (_) {
-    return null;
+  // ---------- Escape para texto e atributos (inclui aspas) ----------
+  const ENTIDADES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  const esc = (t) => (typeof t === "string" || typeof t === "number" ? String(t) : "").replace(/[&<>"']/g, (c) => ENTIDADES[c]);
+  // Só links http(s) ou caminhos relativos; bloqueia javascript:, data:, vbscript: etc.
+  function urlSegura(u) {
+    if (typeof u !== "string" || !u.trim()) return null;
+    try {
+      const { protocol } = new URL(u, "https://base.invalid/");
+      return protocol === "https:" || protocol === "http:" ? esc(u.trim()) : null;
+    } catch (_) { return null; }
   }
-}
 
-function card(p) {
-  const imagem = urlSegura(p.imagem);
-  const repo = urlSegura(p.repo);
-  const demo = urlSegura(p.demo);
-  const tags = Array.isArray(p.tags) ? p.tags : [];
-  return `
-    <article class="card">
-      ${imagem ? `<img src="${imagem}" alt="Imagem do projeto ${escapar(p.titulo)}" loading="lazy">` : ""}
-      <div class="corpo">
-        <span class="area">${escapar(p.area)}</span>
-        <h3>${escapar(p.titulo)}</h3>
-        <p>${escapar(p.resumo)}</p>
-        <div class="tags">${tags.map((t) => `<span>${escapar(t)}</span>`).join("")}</div>
-        <div class="acoes">
-          ${repo ? `<a href="${repo}" target="_blank" rel="noopener">Código →</a>` : ""}
-          ${demo ? `<a href="${demo}" target="_blank" rel="noopener">${escapar(p.demoTexto || "Mapa interativo →")}</a>` : ""}
-        </div>
-      </div>
-    </article>`;
-}
+  // ---------- 1. Tema ----------
+  const botaoTema = $(".tema");
+  const escuroAtivo = () => (raiz.dataset.theme ? raiz.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  const sincronizarBotao = () => {
+    const e = escuroAtivo();
+    botaoTema.setAttribute("aria-pressed", String(e));
+    botaoTema.setAttribute("aria-label", e ? "Usar tema claro" : "Usar tema escuro");
+  };
+  sincronizarBotao();
+  botaoTema.addEventListener("click", () => {
+    const novo = escuroAtivo() ? "light" : "dark";
+    comTransicao(() => { raiz.dataset.theme = novo; sincronizarBotao(); });
+    try { localStorage.setItem("tema", novo); } catch (_) {}
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sincronizarBotao);
 
-function render(area) {
-  const lista = (Array.isArray(window.PROJETOS) ? window.PROJETOS : [])
-    .filter((p) => p && typeof p === "object" && (area === "Todos" || p.area === area));
-  grade.innerHTML = lista.map(card).join("");
-}
+  const temIO = "IntersectionObserver" in window;
 
-document.querySelectorAll(".filtro").forEach((b) =>
-  b.addEventListener("click", () => {
-    document.querySelectorAll(".filtro").forEach((x) => x.classList.toggle("ativo", x === b));
-    render(b.dataset.area);
-  })
-);
+  // ---------- 2. Nav "grudada" ----------
+  const topo = $("#topo");
+  if (temIO) new IntersectionObserver(([e]) => topo.classList.toggle("is-stuck", !e.isIntersecting)).observe($("#sentinela"));
+  else topo.classList.add("is-stuck");
 
-// Tema claro/escuro (lembra a escolha do visitante)
-const raiz = document.documentElement;
-try {
-  const salvo = localStorage.getItem("tema");
-  if (salvo) raiz.dataset.theme = salvo;
-} catch (_) {}
-document.getElementById("tema").addEventListener("click", () => {
-  const escuroAtual = raiz.dataset.theme
-    ? raiz.dataset.theme === "dark"
-    : matchMedia("(prefers-color-scheme: dark)").matches;
-  raiz.dataset.theme = escuroAtual ? "light" : "dark";
-  try { localStorage.setItem("tema", raiz.dataset.theme); } catch (_) {}
-});
+  // ---------- 3. Seção ativa no menu ----------
+  const links = $$(".nav-links a");
+  if (temIO) {
+    const io = new IntersectionObserver((ents) => ents.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => (a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    ["projetos", "abordagem", "contato"].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  }
 
-document.getElementById("ano").textContent = new Date().getFullYear();
-render("Todos");
+  // ---------- 4 e 5. Aparição e contagem dos números ----------
+  const fmt = (v, d) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+  function contar(el) {
+    if (reduzido || el.dataset.contado) return;
+    el.dataset.contado = "1";
+    const alvo = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), final = el.textContent, t0 = performance.now();
+    const passo = (t) => {
+      const p = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = p < 1 ? fmt(alvo * e, dec) : final;
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  }
+  function revelar(raizBusca = document) {
+    const alvos = $$("[data-reveal]:not(.is-in)", raizBusca);
+    if (!temIO) { alvos.forEach((el) => el.classList.add("is-in")); return; }
+    const io = new IntersectionObserver((ents, obs) => ents.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("is-in");
+      $$("[data-count]", e.target).forEach(contar);
+      obs.unobserve(e.target);
+    }), { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    alvos.forEach((el) => io.observe(el));
+  }
+
+  // ---------- 6 e 7. Índice de projetos e filtros ----------
+  const CLASSE = { "Geo": "geo", "Dados": "dados", "BI": "bi", "Automação/IA": "ia" };
+  const lista = $("#lista");
+  const projetos = (Array.isArray(window.PROJETOS) ? window.PROJETOS : [])
+    .filter((p) => p && typeof p === "object")
+    .sort((a, b) => (a.ordem || 99) - (b.ordem || 99));
+  const total = projetos.length;
+  const icone = '<svg class="i" aria-hidden="true"><use href="#i-out"/></svg>';
+
+  function ficha(p) {
+    const img = urlSegura(p.imagem), repo = urlSegura(p.repo), demo = urlSegura(p.demo);
+    const tags = Array.isArray(p.tags) ? p.tags.map(esc).join(" · ") : "";
+    const id = esc(p.id);
+    return `<li class="ficha-p" data-area="${esc(p.area)}" id="idx-${id}"><article>
+      <figure class="frame frame-mini"><div class="frame-miolo">${img ? `<img src="${img}" width="${+p.w || 4}" height="${+p.h || 3}" alt="${esc(p.alt || "")}" loading="lazy" decoding="async">` : ""}</div></figure>
+      <div class="fp-txt">
+        <p class="meta"><span class="area area-${CLASSE[p.area] || "geo"}">${esc(p.area)}</span><span class="fig">${id} / ${total}</span></p>
+        <h4>${esc(p.titulo)}</h4>
+        <p class="resumo">${esc(p.resumo)}</p>
+        <p class="tags">${tags}</p>
+        <p class="links">${demo ? `<a class="lk-demo" href="${demo}">${esc(p.demoTexto || "Demo")} ${icone}</a>` : ""}${repo ? `<a class="lk-cod" href="${repo}">Código ${icone}</a>` : ""}</p>
+      </div></article></li>`;
+  }
+  if (lista) lista.innerHTML = projetos.map(ficha).join("");
+
+  const botoes = $$(".filtros button");
+  botoes.forEach((b) => {
+    const a = b.dataset.area, n = a === "todos" ? total : projetos.filter((p) => p.area === a).length;
+    $(".n", b).textContent = n;
+  });
+  const status = $("#filtro-status");
+  botoes.forEach((b) => b.addEventListener("click", () => {
+    const area = b.dataset.area;
+    const itens = $$(".ficha-p", lista);
+    itens.forEach((li) => { li.style.viewTransitionName = "idx-" + li.id.slice(4); }); // CSSOM: permitido pela CSP
+    comTransicao(() => {
+      botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      itens.forEach((li) => { li.hidden = area !== "todos" && li.dataset.area !== area; });
+    });
+    const n = itens.filter((li) => !li.hidden).length;
+    status.textContent = area === "todos" ? `${n} projetos` : `${n} projeto${n === 1 ? "" : "s"} de ${area}`;
+  }));
+
+  revelar();
+
+  // ---------- 8. Copiar e-mail ----------
+  const copiar = $(".copiar");
+  if (copiar) copiar.addEventListener("click", async () => {
+    const aviso = $(".copiado"), uso = $("use", copiar);
+    try {
+      await navigator.clipboard.writeText(copiar.dataset.copy);
+      uso.setAttribute("href", "#i-check");
+      aviso.textContent = "E-mail copiado";
+    } catch (_) {
+      aviso.textContent = "Selecione o e-mail acima para copiar";
+    }
+    setTimeout(() => { uso.setAttribute("href", "#i-copy"); aviso.textContent = ""; }, 2000);
+  });
+
+  // ---------- 9. Ano ----------
+  const ano = $("#ano");
+  if (ano) ano.textContent = new Date().getFullYear();
+})();
