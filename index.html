@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- O GitHub Pages não permite headers HTTP próprios: CSP e Referrer-Policy vão via <meta>.
+       (frame-ancestors/X-Frame-Options não funcionam em <meta>; exigiriam um proxy como o Cloudflare.) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Ailton Mereles De Castro Junior · Dados, BI, Geo e Automação</title>
   <meta name="description" content="Portfólio de Ailton Mereles De Castro Junior: análise de dados, BI, geoprocessamento e automação com IA.">
   <meta property="og:title" content="Ailton Mereles De Castro Junior · Portfólio">

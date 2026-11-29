@@ -1,27 +1,48 @@
 const grade = document.getElementById("grade");
 
+// Escapa para texto E para atributos entre aspas (inclui " e ', que textContent→innerHTML não escapa).
+const ENTIDADES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 function escapar(t) {
-  const d = document.createElement("div");
-  d.textContent = t;
-  return d.innerHTML;
+  const s = typeof t === "string" || typeof t === "number" ? String(t) : "";
+  return s.replace(/[&<>"']/g, (c) => ENTIDADES[c]);
 }
 
-function render(area) {
-  const lista = window.PROJETOS.filter((p) => area === "Todos" || p.area === area);
-  grade.innerHTML = lista.map((p) => `
+// Aceita só links http(s) ou caminhos relativos; bloqueia javascript:, data:, vbscript: etc.
+function urlSegura(u) {
+  if (typeof u !== "string" || !u.trim()) return null;
+  try {
+    const { protocol } = new URL(u, "https://base.invalid/");
+    return protocol === "https:" || protocol === "http:" ? escapar(u.trim()) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function card(p) {
+  const imagem = urlSegura(p.imagem);
+  const repo = urlSegura(p.repo);
+  const demo = urlSegura(p.demo);
+  const tags = Array.isArray(p.tags) ? p.tags : [];
+  return `
     <article class="card">
-      <img src="${p.imagem}" alt="Imagem do projeto ${escapar(p.titulo)}" loading="lazy">
+      ${imagem ? `<img src="${imagem}" alt="Imagem do projeto ${escapar(p.titulo)}" loading="lazy">` : ""}
       <div class="corpo">
         <span class="area">${escapar(p.area)}</span>
         <h3>${escapar(p.titulo)}</h3>
         <p>${escapar(p.resumo)}</p>
-        <div class="tags">${p.tags.map((t) => `<span>${escapar(t)}</span>`).join("")}</div>
+        <div class="tags">${tags.map((t) => `<span>${escapar(t)}</span>`).join("")}</div>
         <div class="acoes">
-          <a href="${p.repo}" target="_blank" rel="noopener">Código →</a>
-          ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener">${p.demoTexto || "Mapa interativo →"}</a>` : ""}
+          ${repo ? `<a href="${repo}" target="_blank" rel="noopener">Código →</a>` : ""}
+          ${demo ? `<a href="${demo}" target="_blank" rel="noopener">${escapar(p.demoTexto || "Mapa interativo →")}</a>` : ""}
         </div>
       </div>
-    </article>`).join("");
+    </article>`;
+}
+
+function render(area) {
+  const lista = (Array.isArray(window.PROJETOS) ? window.PROJETOS : [])
+    .filter((p) => p && typeof p === "object" && (area === "Todos" || p.area === area));
+  grade.innerHTML = lista.map(card).join("");
 }
 
 document.querySelectorAll(".filtro").forEach((b) =>
