@@ -2,13 +2,12 @@
 
 Site estático (HTML, CSS e JavaScript puro, sem build nem frameworks) publicado com **GitHub Pages** em [ailtoncastro22.github.io](https://ailtoncastro22.github.io).
 
-A linguagem visual vem da cartografia: papel cru e tinta verde-carvão no tema claro, floresta à noite no escuro, curvas de nível, retícula de coordenadas, barra de escala e o "quadrado de seleção" (o polígono que o analista desenha em volta do que mudou) como assinatura. Os projetos aparecem como pranchas numeradas (FIG. 01–13).
+A linguagem visual vem da cartografia: papel cru e tinta verde-carvão no tema claro, floresta à noite no escuro, curvas de nível, retícula de coordenadas, barra de escala e o "quadrado de seleção" (o polígono que o analista desenha em volta do que mudou) como assinatura. O site inteiro funciona como um caderno de mapas: o topo é a Folha 00 e cada projeto é uma folha numerada. Sem itálicos decorativos nem brilhos de fundo: a identidade vem da cartografia.
 
 ## O que tem
-- **Hero** com tese, ferramentas e a FIG. 00: um mapa geral de projeto REDD+ em SVG (área do projeto, cinturão de vazamento, desmatamento por período, alerta, norte e escala)
-- **Trajetória** com números do currículo e contagem animada acessível
-- **Quatro estudos de caso** em bento (desafio → método → resultado) e **índice das 13 pranchas** com filtro por área
-- **Ficha técnica** (pipeline "do pixel ao relatório", habilidades e legenda de padrões) e **contato** com botão de copiar e-mail
+- **Folha 00** (hero): a página abre como uma folha de mapa impressa, com moldura dupla, coordenadas na margem, mapa de um projeto REDD+ fictício, carimbo com a trajetória do currículo, legenda e rodapé (autor, ferramentas, datum, fonte)
+- **Folhas 01 a 17**: a lista de projetos, com filtro por área
+- **Como trabalho**: as quatro etapas de um projeto de carbono (delimitar, medir a mudança, estimar o carbono, entregar), cada uma ligada às folhas que a demonstram; habilidades e glossário e **contato** com botão de copiar e-mail
 - Tema claro/escuro (segue o sistema e lembra a escolha), responsivo de 380 px ao desktop, `prefers-reduced-motion` respeitado
 - **Português e inglês**: português (Brasil) é o padrão; o botão PT | EN troca o idioma, a escolha fica salva e o link `?lang=en` abre direto em inglês ([`i18n.js`](i18n.js))
 - **Demos interativas** de todos os projetos em [`demos/`](demos/) e mapas em [`mapas/`](mapas/)

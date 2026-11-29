@@ -105,7 +105,7 @@
     return `<li class="ficha-p" data-area="${esc(p.area)}" id="idx-${id}"><article>
       <figure class="frame frame-mini"><div class="frame-miolo">${img ? `<img src="${img}" width="${+p.w || 4}" height="${+p.h || 3}" alt="${esc(I.campo(p, "alt") || "")}" loading="lazy" decoding="async">` : ""}</div></figure>
       <div class="fp-txt">
-        <p class="meta"><span class="area area-${CLASSE[p.area] || "geo"}">${esc(rotulo(p.area))}</span><span class="fig">${id} / ${total}</span></p>
+        <p class="meta"><span class="area area-${CLASSE[p.area] || "geo"}">${esc(rotulo(p.area))}</span><span class="fig">${esc(txt("js.folha", "FL."))} ${id}</span></p>
         <h4>${esc(titulo)}</h4>
         <p class="resumo">${esc(I.campo(p, "resumo"))}</p>
         <p class="tags">${tags}</p>

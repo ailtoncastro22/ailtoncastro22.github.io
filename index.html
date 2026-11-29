@@ -60,27 +60,33 @@
   </header>
 
   <main id="conteudo">
-    <!-- HERO ---------------------------------------------------------------->
+    <!-- HERO: a primeira "folha" do caderno de mapas ------------------------->
     <section class="sec hero" id="inicio" aria-labelledby="h1">
-      <div class="wrap hero-grid">
-        <div class="hero-txt">
-          <p class="eyebrow"><span class="sel" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Análise de dados · Mapas · Sustentabilidade</span></p>
-          <h1 id="h1" data-i18n-html="hero.h1">Mapas e dados para projetos de carbono e <em>ESG</em>.</h1>
-          <p class="lead" data-i18n="hero.lead">Engenheiro ambiental com mais de 8 anos de experiência. Uso dados, mapas e imagens de satélite para que projetos de carbono e ESG sejam aprovados por certificadoras.</p>
-          <div class="acoes">
-            <a class="btn btn-pri" href="#projetos"><span data-i18n="hero.cta">Ver projetos</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-sec" href="https://www.linkedin.com/in/ailton-mereles/" rel="noopener" target="_blank">LinkedIn <svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only" data-i18n="novaaba">(abre em nova aba)</span></a>
-          </div>
-          <ul class="padroes" aria-label="Ferramentas que uso" data-i18n-attr="aria-label:hero.ferramentas">
-            <li>Python</li><li>Power BI</li><li>Excel</li><li>SQL</li><li>QGIS</li><li>Google Earth Engine</li>
-          </ul>
-        </div>
+      <div class="wrap">
+        <div class="folha">
+          <p class="folha-cab"><span data-i18n="folha.cab">Caderno de mapas · Folha 00</span><span data-i18n="hero.eyebrow">Análise de dados · Mapas · Sustentabilidade</span></p>
 
-        <figure class="carta deep" data-reveal>
-          <div class="carta-bar"><span data-i18n="mapa.titulo">Exemplo · mapa de um projeto de carbono</span><span aria-hidden="true" data-i18n="mapa.ilustracao">Ilustração</span></div>
-          <svg class="carta-mapa" viewBox="0 0 480 340" role="img" aria-labelledby="carta-t">
-            <title id="carta-t" data-i18n="mapa.alt">Exemplo de mapa de um projeto de carbono: a área protegida pelo projeto, o entorno monitorado, um rio, uma estrada com desmatamento antigo e um desmatamento novo destacado</title>
-            <defs><pattern id="hach" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1" opacity=".5"/></pattern></defs>
+          <div class="folha-titulo">
+            <h1 id="h1" data-i18n="hero.h1">Mapas e dados para projetos de carbono e ESG.</h1>
+            <div class="folha-intro">
+              <p class="lead" data-i18n="hero.lead">Engenheiro ambiental com mais de 8 anos de experiência. Uso dados, mapas e imagens de satélite para que projetos de carbono e ESG sejam aprovados por certificadoras.</p>
+              <div class="acoes">
+                <a class="btn btn-pri" href="#projetos"><span data-i18n="hero.cta">Ver projetos</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn-sec" href="https://www.linkedin.com/in/ailton-mereles/" rel="noopener" target="_blank">LinkedIn <svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only" data-i18n="novaaba">(abre em nova aba)</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="folha-corpo">
+            <figure class="folha-mapa">
+              <svg class="carta-mapa" viewBox="-24 -18 528 376" role="img" aria-labelledby="carta-t">
+                <title id="carta-t" data-i18n="mapa.alt">Exemplo de mapa de um projeto de carbono: a área protegida pelo projeto, o entorno monitorado, um rio, uma estrada com desmatamento antigo e um desmatamento novo destacado</title>
+                <defs>
+                  <pattern id="hach" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1" opacity=".5"/></pattern>
+                  <clipPath id="recorte"><rect width="480" height="340"/></clipPath>
+                </defs>
+                <rect class="mm-fundo" width="480" height="340"/>
+                <g clip-path="url(#recorte)">
             <path class="mm-iso" pathLength="1" d="M412,300 L412,297 L411,293 L409,290 L406,287 L403,284 L399,282 L395,280 L390,279 L385,278 L380,278 L375,278 L370,279 L365,280 L361,282 L357,284 L354,287 L351,290 L349,293 L348,297 L348,300 L348,303 L349,307 L351,310 L354,313 L357,316 L361,318 L365,320 L370,321 L375,322 L380,322 L385,322 L390,321 L395,320 L399,318 L403,316 L406,313 L409,310 L411,307 L412,303 L412,300"/>
             <path class="mm-iso" pathLength="1" d="M440,300 L439,294 L437,287 L433,281 L429,276 L422,271 L415,267 L407,264 L399,261 L389,260 L380,259 L371,260 L361,261 L353,264 L345,267 L338,271 L331,276 L327,281 L323,287 L321,294 L320,300 L321,306 L323,313 L327,319 L331,324 L338,329 L345,333 L353,336 L361,339 L371,340 L380,341 L389,340 L399,339 L407,336 L415,333 L422,329 L429,324 L433,319 L437,313 L439,306 L440,300"/>
             <path class="mm-iso" pathLength="1" d="M468,300 L466,291 L463,282 L458,273 L451,265 L442,258 L431,252 L420,247 L407,243 L394,241 L380,240 L366,241 L353,243 L340,247 L329,252 L318,258 L309,265 L302,273 L297,282 L294,291 L292,300 L294,309 L297,318 L302,327 L309,335 L318,342 L329,348 L340,353 L353,357 L366,359 L380,360 L394,359 L407,357 L420,353 L431,348 L442,342 L451,335 L458,327 L463,318 L466,309 L468,300"/>
@@ -113,38 +119,46 @@
             <text class="mm-rot mm-rot-alerta" x="159" y="218" data-i18n="mapa.novo">Desmatamento novo</text>
             <g class="mm-norte" transform="translate(448 22)"><path class="mm-norte-a" d="M0 0l7 19-7-5z"/><path class="mm-norte-b" d="M0 0l-7 19 7-5z"/><text class="mm-n" x="0" y="34" text-anchor="middle">N</text></g>
             <g class="mm-escala" transform="translate(372 318)"><rect class="mm-esc-a" x="0" y="0" width="40" height="4"/><rect class="mm-esc-b" x="40" y="0" width="40" height="4"/><text class="mm-lbl" x="0" y="-5" text-anchor="middle">0</text><text class="mm-lbl" x="40" y="-5" text-anchor="middle">5</text><text class="mm-lbl" x="80" y="-5" text-anchor="middle">10 km</text></g>
-          </svg>
-          <figcaption class="carta-leg">
-            <span class="lg lg-pa" data-i18n="mapa.pa">Área do projeto</span><span class="lg lg-lb" data-i18n="mapa.entorno">Entorno monitorado</span>
-            <span class="lg lg-antigo" data-i18n="mapa.antigo">Desmatamento antigo</span><span class="lg lg-recente" data-i18n="mapa.novo">Desmatamento novo</span>
-            <span class="selo" data-i18n="mapa.ficticios">Dados fictícios</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
+                </g>
+                <!-- retícula: 10' de arco ~ 18 km a 9°S, na mesma escala da barra (80 px = 10 km) -->
+                <g class="mm-grat"><path d="M94 0V340M240 0V340M386 0V340M0 96H480M0 243H480"/></g>
+                <g class="mm-moldura">
+                  <rect class="mm-neat" width="480" height="340"/>
+                  <rect class="mm-neat-ext" x="-22" y="-16" width="524" height="372"/>
+                  <path class="mm-tick" d="M94 0v-5M240 0v-5M386 0v-5M94 340v5M240 340v5M386 340v5M0 96h-5M0 243h-5M480 96h5M480 243h5"/>
+                </g>
+                <g class="mm-coord">
+                  <text x="94" y="-6" text-anchor="middle">63°40'W</text><text x="240" y="-6" text-anchor="middle">63°30'W</text><text x="386" y="-6" text-anchor="middle">63°20'W</text>
+                  <text x="94" y="352" text-anchor="middle">63°40'W</text><text x="240" y="352" text-anchor="middle">63°30'W</text><text x="386" y="352" text-anchor="middle">63°20'W</text>
+                  <text transform="translate(-9 96) rotate(-90)" text-anchor="middle">9°15'S</text><text transform="translate(-9 243) rotate(-90)" text-anchor="middle">9°25'S</text>
+                  <text transform="translate(489 96) rotate(90)" text-anchor="middle">9°15'S</text><text transform="translate(489 243) rotate(90)" text-anchor="middle">9°25'S</text>
+                </g>
+              </svg>
+            </figure>
 
-    <!-- TRAJETÓRIA ----------------------------------------------------------->
-    <section class="sec kpis" aria-labelledby="kpi-t">
-      <div class="wrap">
-        <h2 id="kpi-t" class="rotulo" data-i18n="kpi.titulo">01 · Trajetória</h2>
-        <ul class="kpi-grid">
-          <li class="kpi" data-reveal><div class="kpi-in">
-            <span class="kpi-lbl" data-i18n="kpi.anos">Anos de experiência</span>
-            <span class="num" aria-hidden="true"><span data-count="8">8</span>+</span><span class="sr-only" data-i18n="kpi.anos.sr">Mais de 8 anos</span>
-            <span class="un" data-i18n="kpi.anos.un">Engenharia ambiental, MBA em ESG e MBA em Gestão de Projetos (USP)</span></div></li>
-          <li class="kpi d1" data-reveal><div class="kpi-in">
-            <span class="kpi-lbl" data-i18n="kpi.projetos">Projetos de carbono</span>
-            <span class="num" aria-hidden="true"><span data-count="25">25</span>+</span><span class="sr-only" data-i18n="kpi.projetos.sr">Mais de 25 projetos</span>
-            <span class="un" data-i18n="kpi.projetos.un">de conservação florestal, nos padrões Verra e Cercarbono</span></div></li>
-          <li class="kpi d2" data-reveal><div class="kpi-in">
-            <span class="kpi-lbl" data-i18n="kpi.aprovados">Projetos aprovados em 1 ano</span>
-            <span class="num" aria-hidden="true" data-count="6">6</span><span class="sr-only" data-i18n="kpi.aprovados.sr">Contribuí para a aprovação de 6 projetos em um ano</span>
-            <span class="un" data-i18n="kpi.aprovados.un">com a minha contribuição técnica</span></div></li>
-          <li class="kpi d3" data-reveal><div class="kpi-in">
-            <span class="kpi-lbl" data-i18n="kpi.premio">Projeto premiado</span>
-            <span class="num" aria-hidden="true">2025</span><span class="sr-only">2025</span>
-            <span class="un" data-i18n="kpi.premio.un">em que atuei: vencedor do prêmio Nature-Based Initiative of the Year (Environmental Finance)</span></div></li>
-        </ul>
+            <aside class="carimbo" aria-labelledby="kpi-t">
+              <h2 id="kpi-t" class="rotulo" data-i18n="kpi.titulo">Trajetória</h2>
+              <dl class="traj">
+                <div><dt data-i18n="kpi.anos">Anos de experiência</dt><dd><span class="num">8+</span><span class="un" data-i18n="kpi.anos.un">Engenharia ambiental, MBA em ESG e MBA em Gestão de Projetos (USP)</span></dd></div>
+                <div><dt data-i18n="kpi.projetos">Projetos de carbono</dt><dd><span class="num">25+</span><span class="un" data-i18n="kpi.projetos.un">de conservação florestal, nos padrões Verra e Cercarbono</span></dd></div>
+                <div><dt data-i18n="kpi.aprovados">Projetos aprovados em 1 ano</dt><dd><span class="num">6</span><span class="un" data-i18n="kpi.aprovados.un">com a minha contribuição técnica</span></dd></div>
+                <div><dt data-i18n="kpi.premio">Projeto premiado</dt><dd><span class="num">2025</span><span class="un" data-i18n="kpi.premio.un">em que atuei: vencedor do prêmio Nature-Based Initiative of the Year (Environmental Finance)</span></dd></div>
+              </dl>
+              <p class="rotulo" data-i18n="mapa.legenda">Legenda</p>
+              <ul class="leg">
+                <li class="lg lg-pa" data-i18n="mapa.pa">Área do projeto</li><li class="lg lg-lb" data-i18n="mapa.entorno">Entorno monitorado</li>
+                <li class="lg lg-antigo" data-i18n="mapa.antigo">Desmatamento antigo</li><li class="lg lg-recente" data-i18n="mapa.novo">Desmatamento novo</li>
+              </ul>
+            </aside>
+          </div>
+
+          <dl class="folha-rodape">
+            <div><dt data-i18n="folha.autor">Autor</dt><dd>Ailton Mereles De Castro Junior</dd></div>
+            <div class="fr-ferr"><dt data-i18n="hero.ferramentas">Ferramentas que uso</dt><dd>Python · Power BI · Excel · SQL · QGIS · Google Earth Engine</dd></div>
+            <div><dt>Datum</dt><dd>SIRGAS 2000</dd></div>
+            <div><dt data-i18n="folha.fonte">Fonte</dt><dd data-i18n="folha.ficticios">Dados fictícios, só para ilustrar</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
@@ -152,8 +166,8 @@
     <section class="sec" id="projetos" aria-labelledby="proj-t">
       <div class="wrap">
         <header class="sec-head">
-          <p class="rotulo" data-i18n="proj.rotulo">02 · Projetos</p>
-          <h2 id="proj-t" data-i18n-html="proj.h2">Projetos que mostram como eu <em>trabalho</em></h2>
+          <p class="rotulo" data-i18n="proj.rotulo">Projetos · Folhas 01 a 17</p>
+          <h2 id="proj-t" data-i18n="proj.h2">Projetos que mostram como eu trabalho</h2>
           <p class="sec-lead" data-i18n="proj.lead">17 projetos práticos com código aberto, quase todos com uma demonstração que abre no navegador. Os dados são fictícios, criados para os exemplos.</p>
         </header>
 
@@ -179,14 +193,14 @@
     <section class="sec ficha-sec" id="abordagem" aria-labelledby="ab-t">
       <div class="wrap">
         <header class="sec-head">
-          <p class="rotulo" data-i18n="como.rotulo">03 · Como trabalho</p>
-          <h2 id="ab-t" data-i18n-html="como.h2">Do dado bruto à <em>decisão</em></h2>
+          <p class="rotulo" data-i18n="como.rotulo">Como trabalho</p>
+          <h2 id="ab-t" data-i18n="como.h2">Do satélite ao relatório da certificadora</h2>
         </header>
         <ol class="pipeline">
-          <li><span class="idx">01</span><h3 data-i18n="como.1">Coletar</h3><p data-i18n="como.1.txt">Reúno imagens de satélite, mapas oficiais, planilhas e cadastros públicos.</p></li>
-          <li><span class="idx">02</span><h3 data-i18n="como.2">Organizar</h3><p data-i18n="como.2.txt">Limpo, padronizo e confiro os dados para que todas as fontes conversem.</p></li>
-          <li><span class="idx">03</span><h3 data-i18n="como.3">Analisar</h3><p data-i18n="como.3.txt">Calculo indicadores, encontro padrões e verifico se os números fazem sentido.</p></li>
-          <li><span class="idx">04</span><h3 data-i18n="como.4">Comunicar</h3><p data-i18n="como.4.txt">Entrego mapas, dashboards e relatórios claros para quem decide.</p></li>
+          <li><span class="idx">01</span><h3 data-i18n="como.1">Delimitar o território</h3><p data-i18n="como.1.txt">Monto a base de cada área: limites do imóvel, CAR, unidades de conservação, terras indígenas e embargos.</p><p class="ver"><span data-i18n="como.ver">Veja as folhas</span> <a href="#idx-14">14</a> <a href="#idx-13">13</a> <a href="#idx-12">12</a></p></li>
+          <li><span class="idx">02</span><h3 data-i18n="como.2">Medir o que mudou</h3><p data-i18n="como.2.txt">Comparo imagens de satélite e alertas (DETER, GLAD, MapBiomas) para saber onde, quando e quanto a floresta mudou.</p><p class="ver"><span data-i18n="como.ver">Veja as folhas</span> <a href="#idx-09">09</a> <a href="#idx-04">04</a> <a href="#idx-05">05</a></p></li>
+          <li><span class="idx">03</span><h3 data-i18n="como.3">Estimar o carbono</h3><p data-i18n="como.3.txt">Inventário florestal, biomassa, linha de base e risco de desmatamento, sempre com a incerteza calculada.</p><p class="ver"><span data-i18n="como.ver">Veja as folhas</span> <a href="#idx-10">10</a> <a href="#idx-15">15</a> <a href="#idx-16">16</a></p></li>
+          <li><span class="idx">04</span><h3 data-i18n="como.4">Entregar para quem decide</h3><p data-i18n="como.4.txt">Mapas, painéis e relatórios no formato que a certificadora, o cliente e a equipe precisam.</p><p class="ver"><span data-i18n="como.ver">Veja as folhas</span> <a href="#idx-17">17</a> <a href="#idx-06">06</a> <a href="#idx-02">02</a></p></li>
         </ol>
         <div class="ficha">
           <div class="ficha-bloco"><h3><i class="sw sw-geo" aria-hidden="true"></i><span data-i18n="area.geo">Mapas e meio ambiente</span></h3><p data-i18n="ficha.geo">QGIS, Google Earth Engine e Python para mapas, imagens de satélite e análises de território.</p></div>
@@ -212,8 +226,8 @@
     <section class="sec" id="contato" aria-labelledby="ct-t">
       <div class="wrap">
         <div class="contato deep">
-          <p class="rotulo" data-i18n="ct.rotulo">04 · Contato</p>
-          <h2 id="ct-t" data-i18n-html="ct.h2">Vamos <em>conversar</em>?</h2>
+          <p class="rotulo" data-i18n="ct.rotulo">Contato</p>
+          <h2 id="ct-t" data-i18n="ct.h2">Vamos conversar?</h2>
           <p class="ct-lead" data-i18n="ct.lead">Estou aberto a vagas e projetos em análise de dados, geoprocessamento, ESG e carbono.</p>
           <p class="email">
             <a href="mailto:ailtoncastro22@gmail.com">ailtoncastro22@gmail.com</a>
