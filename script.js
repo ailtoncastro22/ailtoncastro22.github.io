@@ -93,7 +93,9 @@
   const icone = '<svg class="i" aria-hidden="true"><use href="#i-out"/></svg>';
 
   function ficha(p) {
-    const img = urlSegura(p.imagem), demo = urlSegura(p.demo);
+    const img = urlSegura(p.imagem);
+    // em inglês, a demo já abre traduzida (as demos têm botão PT/EN e leem ?lang=en)
+    const demo = urlSegura(p.demo && I.lingua === "en" && /\.html$/.test(p.demo) ? `${p.demo}?lang=en` : p.demo);
     // em inglês, o link de código abre direto o README em inglês do repositório
     const repo = urlSegura(p.repo && I.lingua === "en" ? `${p.repo}/blob/main/README.en.md` : p.repo);
     const tg = I.campo(p, "tags");

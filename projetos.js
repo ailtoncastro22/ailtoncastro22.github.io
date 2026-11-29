@@ -23,7 +23,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/01-analise-vendas-varejo`,
     demo: "demos/vendas.html",
     demoTexto: "Painel interativo",
-    demoTexto_en: "Interactive dashboard (PT)",
+    demoTexto_en: "Interactive dashboard",
   },
   {
     id: "02",
@@ -43,7 +43,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/02-dashboard-excel-powerbi`,
     demo: "demos/financeiro.html",
     demoTexto: "Dashboard web",
-    demoTexto_en: "Web dashboard (PT)",
+    demoTexto_en: "Web dashboard",
   },
   {
     id: "03",
@@ -63,7 +63,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/03-sql-analise-ecommerce`,
     demo: "demos/sql_ecommerce.html",
     demoTexto: "Testar consultas",
-    demoTexto_en: "Try the queries (PT)",
+    demoTexto_en: "Try the queries",
   },
   {
     id: "04",
@@ -83,7 +83,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/04-mapa-desmatamento-geo`,
     demo: "mapas/mapa_desmatamento.html",
     demoTexto: "Mapa interativo",
-    demoTexto_en: "Interactive map (PT)",
+    demoTexto_en: "Interactive map",
   },
   {
     id: "05",
@@ -103,7 +103,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/05-analise-espacial-ambiental`,
     demo: "mapas/mapa_focos.html",
     demoTexto: "Mapa interativo",
-    demoTexto_en: "Interactive map (PT)",
+    demoTexto_en: "Interactive map",
   },
   {
     id: "06",
@@ -123,7 +123,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/06-automacao-relatorios`,
     demo: "demos/relatorio_vendas.html",
     demoTexto: "Painel + teste sua planilha",
-    demoTexto_en: "Dashboard + test your spreadsheet (PT)",
+    demoTexto_en: "Dashboard + test your spreadsheet",
   },
   {
     id: "07",
@@ -143,7 +143,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/07-classificador-ia-textos`,
     demo: "demos/classificador.html",
     demoTexto: "Testar o classificador",
-    demoTexto_en: "Try the classifier (PT)",
+    demoTexto_en: "Try the classifier",
   },
   {
     id: "08",
@@ -163,7 +163,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/08-pipeline-etl-dados`,
     demo: "demos/etl.html",
     demoTexto: "Ver o painel",
-    demoTexto_en: "See the dashboard (PT)",
+    demoTexto_en: "See the dashboard",
   },
   {
     id: "09",
@@ -183,7 +183,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/09-monitoramento-alertas-desmatamento`,
     demo: "demos/relatorio_alertas_2025-08.html",
     demoTexto: "Relatório de exemplo",
-    demoTexto_en: "Sample report (PT)",
+    demoTexto_en: "Sample report",
   },
   {
     id: "10",
@@ -203,7 +203,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/10-biomassa-estoque-carbono`,
     demo: "demos/carbono.html",
     demoTexto: "Mapa de carbono",
-    demoTexto_en: "Carbon map (PT)",
+    demoTexto_en: "Carbon map",
   },
   {
     id: "11",
@@ -223,7 +223,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/11-viabilidade-areas-restauracao`,
     demo: "demos/arr.html",
     demoTexto: "Mapa das áreas",
-    demoTexto_en: "Area map (PT)",
+    demoTexto_en: "Area map",
   },
   {
     id: "12",
@@ -263,7 +263,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/13-eudr-rastreabilidade-bovinos`,
     demo: "demos/eudr_lotes.html",
     demoTexto: "Consultar lotes",
-    demoTexto_en: "Look up batches (PT)",
+    demoTexto_en: "Look up batches",
   },
   {
     id: "14",
@@ -283,7 +283,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/14-due-diligence-socioambiental`,
     demo: "demos/due_diligence.html",
     demoTexto: "Abrir o painel",
-    demoTexto_en: "Open the dashboard (PT)",
+    demoTexto_en: "Open the dashboard",
   },
   {
     id: "15",
@@ -303,7 +303,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/15-avaliacao-areas-redd`,
     demo: "demos/redd.html",
     demoTexto: "Simular créditos",
-    demoTexto_en: "Simulate credits (PT)",
+    demoTexto_en: "Simulate credits",
   },
   {
     id: "16",
@@ -323,7 +323,7 @@ window.PROJETOS = [
     repo: `${GITHUB}/16-previabilidade-carbono`,
     demo: "demos/previabilidade.html",
     demoTexto: "Relatório de exemplo",
-    demoTexto_en: "Sample report (PT)",
+    demoTexto_en: "Sample report",
   },
   {
     id: "17",
@@ -343,6 +343,6 @@ window.PROJETOS = [
     repo: `${GITHUB}/17-painel-carteira-redd`,
     demo: "demos/carteira_redd.html",
     demoTexto: "Abrir o painel",
-    demoTexto_en: "Open the dashboard (PT)",
+    demoTexto_en: "Open the dashboard",
   },
 ];

@@ -1,0 +1,23 @@
+{
+  "Zona de amortecimento {0} km": "{0} km buffer zone",
+  "Áreas protegidas": "Protected areas",
+  "Rodovias": "Highways",
+  "Focos – Fora": "Hotspots – outside",
+  "Focos – Zona de amortecimento": "Hotspots – buffer zone",
+  "Focos – Dentro de área protegida": "Hotspots – inside a protected area",
+  "Nome": "Name",
+  "Categoria": "Category",
+  "Área (km²)": "Area (km²)",
+  "UC Proteção Integral": "Strict Protection Area",
+  "UC Uso Sustentável": "Sustainable Use Area",
+  "Terra Indígena": "Indigenous Land",
+  "APA Lago Verde": "Lago Verde Environmental Protection Area",
+  "Floresta Nacional do Cumaru": "Cumaru National Forest",
+  "Parque Nacional Serra Azul": "Serra Azul National Park",
+  "Reserva Biológica Rio Claro": "Rio Claro Biological Reserve",
+  "Reserva Extrativista Igarapé Grande": "Igarapé Grande Extractive Reserve",
+  "Terra Indígena Arapiuns": "Arapiuns Indigenous Land",
+  "Terra Indígena Kaxuyana-Tapiri": "Kaxuyana-Tapiri Indigenous Land",
+  "BR-{0} (fictícia)": "BR-{0} (fictitious)",
+  "PA-{0} (fictícia)": "PA-{0} (fictitious)"
+}
