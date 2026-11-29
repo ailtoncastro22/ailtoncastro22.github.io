@@ -10,6 +10,8 @@ window.PROJETOS = [
     tags: ["Python", "pandas", "Matplotlib", "Jupyter"],
     imagem: "img/01-vendas.png",
     repo: `${GITHUB}/01-analise-vendas-varejo`,
+    demo: "demos/vendas.html",
+    demoTexto: "Painel interativo →",
   },
   {
     titulo: "Dashboard Financeiro",
@@ -18,6 +20,8 @@ window.PROJETOS = [
     tags: ["Excel", "Power BI", "DAX", "openpyxl"],
     imagem: "img/02-dashboard.png",
     repo: `${GITHUB}/02-dashboard-excel-powerbi`,
+    demo: "demos/financeiro.html",
+    demoTexto: "Dashboard web →",
   },
   {
     titulo: "E-commerce com SQL",
@@ -26,6 +30,8 @@ window.PROJETOS = [
     tags: ["SQL", "SQLite", "Window functions", "RFM"],
     imagem: "img/03-sql.png",
     repo: `${GITHUB}/03-sql-analise-ecommerce`,
+    demo: "demos/sql_ecommerce.html",
+    demoTexto: "Console SQL →",
   },
   {
     titulo: "Mapa de Desmatamento",
@@ -52,6 +58,8 @@ window.PROJETOS = [
     tags: ["Python", "ReportLab", "openpyxl", "Agendamento"],
     imagem: "img/06-relatorio.png",
     repo: `${GITHUB}/06-automacao-relatorios`,
+    demo: "demos/relatorio_vendas.html",
+    demoTexto: "Painel + teste sua planilha →",
   },
   {
     titulo: "Classificador de Avaliações com IA",
@@ -60,6 +68,8 @@ window.PROJETOS = [
     tags: ["Claude API", "LLM", "scikit-learn", "Pydantic"],
     imagem: "img/07-ia.png",
     repo: `${GITHUB}/07-classificador-ia-textos`,
+    demo: "demos/classificador.html",
+    demoTexto: "Testar o classificador →",
   },
   {
     titulo: "Pipeline ETL + Data Warehouse",
@@ -68,6 +78,8 @@ window.PROJETOS = [
     tags: ["Python", "SQL", "pytest", "Modelagem dimensional"],
     imagem: "img/08-etl.png",
     repo: `${GITHUB}/08-pipeline-etl-dados`,
+    demo: "demos/etl.html",
+    demoTexto: "Painel do pipeline →",
   },
   {
     titulo: "Monitoramento de Alertas de Desmatamento",
@@ -86,6 +98,8 @@ window.PROJETOS = [
     tags: ["rasterio", "SciPy", "Inventário florestal", "Carbono"],
     imagem: "img/10-biomassa.png",
     repo: `${GITHUB}/10-biomassa-estoque-carbono`,
+    demo: "demos/carbono.html",
+    demoTexto: "Mapa de carbono →",
   },
   {
     titulo: "Viabilidade de Áreas para Restauração (ARR)",
@@ -94,6 +108,8 @@ window.PROJETOS = [
     tags: ["rasterio", "MapBiomas", "CAR", "Multicritério"],
     imagem: "img/11-arr.png",
     repo: `${GITHUB}/11-viabilidade-areas-restauracao`,
+    demo: "demos/arr.html",
+    demoTexto: "Mapa de prospecção →",
   },
   {
     titulo: "Comunidades no Entorno + Série de Mapas",
@@ -104,5 +120,15 @@ window.PROJETOS = [
     repo: `${GITHUB}/12-comunidades-entorno-cartografia`,
     demo: "demos/caderno_de_mapas.pdf",
     demoTexto: "Caderno de mapas (PDF) →",
+  },
+  {
+    titulo: "EUDR: Rastreabilidade da Carne Bovina",
+    area: "Geo",
+    resumo: "Diligência devida do regulamento europeu antidesmatamento: GTAs reconstroem a cadeia até os fornecedores indiretos; 62 lotes \"conformes\" no fornecedor direto vinham de imóvel bloqueado.",
+    tags: ["GeoPandas", "EUDR", "CAR/GTA", "Rastreabilidade"],
+    imagem: "img/13-eudr.png",
+    repo: `${GITHUB}/13-eudr-rastreabilidade-bovinos`,
+    demo: "demos/eudr_lotes.html",
+    demoTexto: "Consultar lotes →",
   },
 ];
