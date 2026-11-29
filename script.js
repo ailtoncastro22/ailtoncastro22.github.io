@@ -93,7 +93,9 @@
   const icone = '<svg class="i" aria-hidden="true"><use href="#i-out"/></svg>';
 
   function ficha(p) {
-    const img = urlSegura(p.imagem), repo = urlSegura(p.repo), demo = urlSegura(p.demo);
+    const img = urlSegura(p.imagem), demo = urlSegura(p.demo);
+    // em inglês, o link de código abre direto o README em inglês do repositório
+    const repo = urlSegura(p.repo && I.lingua === "en" ? `${p.repo}/blob/main/README.en.md` : p.repo);
     const tg = I.campo(p, "tags");
     const tags = Array.isArray(tg) ? tg.map(esc).join(" · ") : "";
     const titulo = I.campo(p, "titulo");
