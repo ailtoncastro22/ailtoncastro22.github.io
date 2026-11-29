@@ -18,40 +18,9 @@
     } catch (_) { return null; }
   }
 
-  // ---------- 1. Tema ----------
-  const botaoTema = $(".tema");
-  const escuroAtivo = () => (raiz.dataset.theme ? raiz.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
-  const sincronizarBotao = () => {
-    const e = escuroAtivo();
-    botaoTema.setAttribute("aria-pressed", String(e));
-    botaoTema.setAttribute("aria-label", e ? "Usar tema claro" : "Usar tema escuro");
-  };
-  sincronizarBotao();
-  botaoTema.addEventListener("click", () => {
-    const novo = escuroAtivo() ? "light" : "dark";
-    comTransicao(() => { raiz.dataset.theme = novo; sincronizarBotao(); });
-    try { localStorage.setItem("tema", novo); } catch (_) {}
-  });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sincronizarBotao);
-
   const temIO = "IntersectionObserver" in window;
 
-  // ---------- 2. Nav "grudada" ----------
-  const topo = $("#topo");
-  if (temIO) new IntersectionObserver(([e]) => topo.classList.toggle("is-stuck", !e.isIntersecting)).observe($("#sentinela"));
-  else topo.classList.add("is-stuck");
-
-  // ---------- 3. Seção ativa no menu ----------
-  const links = $$(".nav-links a");
-  if (temIO) {
-    const io = new IntersectionObserver((ents) => ents.forEach((e) => {
-      if (!e.isIntersecting) return;
-      links.forEach((a) => (a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
-    }), { rootMargin: "-45% 0px -50% 0px" });
-    ["projetos", "abordagem", "contato"].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
-  }
-
-  // ---------- 4 e 5. Aparição e contagem dos números ----------
+  // ---------- 1. Aparição e contagem dos números (primeiro: nada pode ficar invisível se algo abaixo falhar) ----------
   const fmt = (v, d) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
   function contar(el) {
     if (reduzido || el.dataset.contado) return;
@@ -75,6 +44,38 @@
     }), { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
     alvos.forEach((el) => io.observe(el));
   }
+  revelar();
+
+  // ---------- 2. Tema (aria-pressed com rótulo fixo "Tema escuro") ----------
+  const botaoTema = $(".tema");
+  const escuroAtivo = () => (raiz.dataset.theme ? raiz.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  const sincronizarBotao = () => botaoTema && botaoTema.setAttribute("aria-pressed", String(escuroAtivo()));
+  if (botaoTema) {
+    sincronizarBotao();
+    botaoTema.addEventListener("click", () => {
+      const novo = escuroAtivo() ? "light" : "dark";
+      comTransicao(() => { raiz.dataset.theme = novo; sincronizarBotao(); });
+      try { localStorage.setItem("tema", novo); } catch (_) {}
+    });
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", sincronizarBotao);
+    else if (mq.addListener) mq.addListener(sincronizarBotao);
+  }
+
+  // ---------- 3. Nav "grudada" ----------
+  const topo = $("#topo"), sentinela = $("#sentinela");
+  if (topo && sentinela && temIO) new IntersectionObserver(([e]) => topo.classList.toggle("is-stuck", !e.isIntersecting)).observe(sentinela);
+  else if (topo) topo.classList.add("is-stuck");
+
+  // ---------- 4. Seção ativa no menu (o hero limpa a marcação ao voltar ao topo) ----------
+  const links = $$(".nav-links a");
+  if (temIO) {
+    const io = new IntersectionObserver((ents) => ents.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => (a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    ["inicio", "projetos", "abordagem", "contato"].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  }
 
   // ---------- 6 e 7. Índice de projetos e filtros ----------
   const CLASSE = { "Geo": "geo", "Dados": "dados", "BI": "bi", "Automação/IA": "ia" };
@@ -96,7 +97,7 @@
         <h4>${esc(p.titulo)}</h4>
         <p class="resumo">${esc(p.resumo)}</p>
         <p class="tags">${tags}</p>
-        <p class="links">${demo ? `<a class="lk-demo" href="${demo}">${esc(p.demoTexto || "Demo")} ${icone}</a>` : ""}${repo ? `<a class="lk-cod" href="${repo}">Código ${icone}</a>` : ""}</p>
+        <p class="links">${demo ? `<a class="lk-demo" href="${demo}">${esc(p.demoTexto || "Demo")} ${icone}</a>` : ""}${repo ? `<a class="lk-cod" href="${repo}">Código<span class="sr-only"> de ${esc(p.titulo)}</span> ${icone}</a>` : ""}</p>
       </div></article></li>`;
   }
   if (lista) lista.innerHTML = projetos.map(ficha).join("");
@@ -110,19 +111,19 @@
   botoes.forEach((b) => b.addEventListener("click", () => {
     const area = b.dataset.area;
     const itens = $$(".ficha-p", lista);
+    // conta pelos dados: a view transition aplica a mudança de forma assíncrona
+    const n = area === "todos" ? total : projetos.filter((p) => p.area === area).length;
     itens.forEach((li) => { li.style.viewTransitionName = "idx-" + li.id.slice(4); }); // CSSOM: permitido pela CSP
     comTransicao(() => {
       botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       itens.forEach((li) => { li.hidden = area !== "todos" && li.dataset.area !== area; });
     });
-    const n = itens.filter((li) => !li.hidden).length;
-    status.textContent = area === "todos" ? `${n} projetos` : `${n} projeto${n === 1 ? "" : "s"} de ${area}`;
+    if (status) status.textContent = area === "todos" ? `${n} projetos` : `${n} projeto${n === 1 ? "" : "s"} de ${area}`;
   }));
-
-  revelar();
 
   // ---------- 8. Copiar e-mail ----------
   const copiar = $(".copiar");
+  let tCopia;
   if (copiar) copiar.addEventListener("click", async () => {
     const aviso = $(".copiado"), uso = $("use", copiar);
     try {
@@ -132,7 +133,8 @@
     } catch (_) {
       aviso.textContent = "Selecione o e-mail acima para copiar";
     }
-    setTimeout(() => { uso.setAttribute("href", "#i-copy"); aviso.textContent = ""; }, 2000);
+    clearTimeout(tCopia);
+    tCopia = setTimeout(() => { uso.setAttribute("href", "#i-copy"); aviso.textContent = ""; }, 2000);
   });
 
   // ---------- 9. Ano ----------

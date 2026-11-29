@@ -26,6 +26,7 @@
 
   <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+    <symbol id="i-up" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></symbol>
     <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></symbol>
     <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-1h-8v8h1"/></symbol>
     <symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.5 3 3 7-7"/></symbol>
@@ -60,7 +61,7 @@
         <div class="hero-txt">
           <p class="eyebrow"><span class="sel" aria-hidden="true"></span>Geoprocessamento · Carbono · Dados</p>
           <h1 id="h1">Dados e mapas para medir carbono e proteger <em>floresta</em>.</h1>
-          <p class="lead">Sou Ailton Mereles de Castro Jr., analista de geoprocessamento e dados. Monto linhas de base REDD+, avalio áreas para restauração, rastreio cadeias para a EUDR e automatizo relatórios com Python, SQL, Power BI e IA.</p>
+          <p class="lead">Sou Ailton Mereles De Castro Jr., analista de geoprocessamento e dados. Monto linhas de base REDD+, avalio áreas para restauração, rastreio cadeias para a EUDR e automatizo relatórios com Python, SQL, Power BI e IA.</p>
           <div class="acoes">
             <a class="btn btn-pri" href="#projetos">Ver projetos <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn btn-sec" href="https://www.linkedin.com/in/ailton-mereles/" rel="noopener" target="_blank">LinkedIn <svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="sr-only">(abre em nova aba)</span></a>
@@ -99,7 +100,7 @@
     <!-- INDICADORES ---------------------------------------------------------->
     <section class="sec kpis" aria-labelledby="kpi-t">
       <div class="wrap">
-        <h2 id="kpi-t" class="rotulo">§ 01 · Leituras dos projetos · 13 projetos com demo interativa</h2>
+        <h2 id="kpi-t" class="rotulo">§ 01 · Leituras dos projetos · 13 projetos com código e demo</h2>
         <ul class="kpi-grid">
           <li class="kpi" data-reveal><a href="#p10">
             <span class="kpi-lbl">Estoque de carbono estimado</span>
@@ -115,8 +116,8 @@
             <span class="un" aria-hidden="true">mil ha de 160 mil</span><span class="barra" aria-hidden="true"><i></i></span><span class="kpi-ref">FIG. 11</span></a></li>
           <li class="kpi d3" data-reveal><a href="#p13">
             <span class="kpi-lbl">Lotes rastreados (EUDR)</span>
-            <span class="num" aria-hidden="true" data-count="159">159</span><span class="sr-only">159 lotes rastreados, 62 barrados por fornecedor indireto</span>
-            <span class="un" aria-hidden="true"><b class="alerta">62 barrados</b> por fornecedor indireto</span><span class="kpi-ref">FIG. 13</span></a></li>
+            <span class="num" aria-hidden="true" data-count="159">159</span><span class="sr-only">159 lotes rastreados; 62 que passavam no fornecedor direto foram barrados pela cadeia indireta</span>
+            <span class="un" aria-hidden="true"><b class="alerta">62 barrados</b> só na cadeia indireta</span><span class="kpi-ref">FIG. 13</span></a></li>
         </ul>
         <p class="nota"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Valores de projetos demonstrativos, calculados com <strong>dados sintéticos</strong>.</span></p>
       </div>
@@ -128,7 +129,7 @@
         <header class="sec-head">
           <p class="rotulo">§ 02 · Pranchas</p>
           <h2 id="proj-t">Do alerta ao <em>crédito</em>: quatro estudos de caso</h2>
-          <p class="sec-lead">Cada projeto tem código aberto e uma demo que roda no navegador.</p>
+          <p class="sec-lead">Cada projeto tem código aberto e uma demo, relatório ou caderno de mapas para abrir no navegador.</p>
         </header>
 
         <div class="bento">
@@ -144,7 +145,7 @@
                   <div><dt>Resultado</dt><dd>36,8 Mt CO<sub>2</sub>e ±3,6%; o mapa bruto subestimava a floresta densa em 18%.</dd></div>
                 </dl>
                 <p class="tags">rasterio · SciPy · Inventário florestal · Carbono</p>
-                <p class="links"><a class="lk-demo" href="demos/carbono.html">Mapa de carbono <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a class="lk-cod" href="https://github.com/ailtoncastro22/10-biomassa-estoque-carbono">Código <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
+                <p class="links"><a class="lk-demo" href="demos/carbono.html">Mapa de carbono <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a class="lk-cod" href="https://github.com/ailtoncastro22/10-biomassa-estoque-carbono">Código<span class="sr-only"> de Biomassa e estoque de carbono</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
               </div>
               <figure class="frame frame-sq">
                 <div class="frame-bar"><span>FIG. 10</span><span>Biomassa calibrada · Mg/ha</span></div>
@@ -166,29 +167,29 @@
             </svg>
             <dl class="ppr">
               <div><dt>Problema</dt><dd>Provar origem livre de desmatamento além do fornecedor direto.</dd></div>
-              <div><dt>Método</dt><dd>GTAs reconstroem a cadeia até os indiretos; cada imóvel é cruzado com CAR, desmatamento pós-2020, embargos e TI/UC.</dd></div>
+              <div><dt>Método</dt><dd>GTAs reconstroem a cadeia até os indiretos; cada estabelecimento é ligado ao CAR, e o imóvel é cruzado com desmatamento pós-2020, embargos, TI/UC e situação do cadastro.</dd></div>
               <div><dt>Resultado</dt><dd>62 lotes "conformes" no fornecedor direto vinham de imóvel bloqueado.</dd></div>
             </dl>
             <p class="tags">GeoPandas · EUDR · CAR/GTA · Rastreabilidade</p>
-            <p class="links"><a class="lk-demo" href="demos/eudr_lotes.html">Consultar lotes <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a class="lk-cod" href="https://github.com/ailtoncastro22/13-eudr-rastreabilidade-bovinos">Código <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
+            <p class="links"><a class="lk-demo" href="demos/eudr_lotes.html">Consultar lotes <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a class="lk-cod" href="https://github.com/ailtoncastro22/13-eudr-rastreabilidade-bovinos">Código<span class="sr-only"> de EUDR</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
           </article>
 
           <article class="tile" id="p09" data-reveal>
             <p class="meta"><span class="area area-geo">Geo · Monitoramento</span><span class="fig">FIG. 09</span></p>
             <h3>Monitoramento de alertas de desmatamento</h3>
-            <p class="res"><span class="sel" aria-hidden="true"></span><span class="res-num">272</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="res-num">149</span> eventos</p>
+            <p class="res"><span class="sel" aria-hidden="true"></span><span class="res-num">272</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">alertas viram</span><span class="res-num">149</span> eventos</p>
             <svg class="viz" viewBox="0 0 300 44" role="img" aria-labelledby="va-t">
               <title id="va-t">272 alertas de três fontes consolidados em 149 eventos</title>
               <rect class="viz-a" x="0" y="2" width="272" height="14" rx="2"/><text x="278" y="13">272</text>
               <rect class="viz-b" x="0" y="26" width="149" height="14" rx="2"/><text x="155" y="37">149</text>
             </svg>
             <dl class="ppr">
-              <div><dt>Problema</dt><dd>Alertas DETER, GLAD e MapBiomas sobrepostos sobre o mesmo evento.</dd></div>
+              <div><dt>Problema</dt><dd>O mesmo desmatamento aparece em 2 ou 3 fontes (DETER, GLAD, MapBiomas) e somar tudo infla a área.</dd></div>
               <div><dt>Método</dt><dd>Consolidação espacial por mês em GeoPandas, zonas de 10 e 20 km, mapa, KML e relatório priorizado.</dd></div>
               <div><dt>Resultado</dt><dd>272 alertas viram 149 eventos para checagem.</dd></div>
             </dl>
             <p class="tags">GeoPandas · REDD+ · KML · Automação</p>
-            <p class="links"><a class="lk-demo" href="demos/relatorio_alertas_2025-08.html">Relatório de exemplo <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a class="lk-cod" href="https://github.com/ailtoncastro22/09-monitoramento-alertas-desmatamento">Código <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
+            <p class="links"><a class="lk-demo" href="demos/relatorio_alertas_2025-08.html">Relatório de exemplo <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a class="lk-cod" href="https://github.com/ailtoncastro22/09-monitoramento-alertas-desmatamento">Código<span class="sr-only"> de Monitoramento de alertas</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
           </article>
 
           <article class="tile tile-wide" id="p11" data-reveal>
@@ -197,9 +198,15 @@
                 <p class="meta"><span class="area area-geo">Geo · Restauração</span><span class="fig">FIG. 11</span></p>
                 <h3>Viabilidade de áreas para restauração (ARR)</h3>
                 <p class="res"><span class="sel" aria-hidden="true"></span><span class="res-num">60,8</span> mil ha elegíveis de 160 mil</p>
-                <span class="barra" aria-hidden="true"><i></i></span>
+                <svg class="viz viz-funil" viewBox="0 0 330 86" role="img" aria-labelledby="vf-t">
+                  <title id="vf-t">Funil de elegibilidade: 160 mil hectares de área de estudo, 90,6 mil sem floresta há 10 anos ou mais, 80,0 mil fora de UC, TI e APP, e 60,8 mil em imóvel com CAR ativo e manchas de 50 ha ou mais</title>
+                  <rect class="viz-a" x="0" y="0" width="150" height="13" rx="2"/><text x="156" y="10">160 mil · área de estudo</text>
+                  <rect class="viz-a" x="0" y="24" width="85" height="13" rx="2"/><text x="91" y="34">90,6 mil · sem floresta há 10+ anos</text>
+                  <rect class="viz-a" x="0" y="48" width="75" height="13" rx="2"/><text x="81" y="58">80,0 mil · fora de UC/TI e APP</text>
+                  <rect class="viz-b" x="0" y="72" width="57" height="13" rx="2"/><text x="63" y="82">60,8 mil · CAR ativo, manchas de 50+ ha</text>
+                </svg>
                 <p class="tags">rasterio · MapBiomas · CAR · Multicritério</p>
-                <p class="links"><a class="lk-demo" href="demos/arr.html">Mapa de prospecção <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a class="lk-cod" href="https://github.com/ailtoncastro22/11-viabilidade-areas-restauracao">Código <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
+                <p class="links"><a class="lk-demo" href="demos/arr.html">Mapa de prospecção <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a class="lk-cod" href="https://github.com/ailtoncastro22/11-viabilidade-areas-restauracao">Código<span class="sr-only"> de Viabilidade ARR</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
               </div>
               <dl class="ppr">
                 <div><dt>Problema</dt><dd>Onde restaurar com elegibilidade comprovável para crédito ARR.</dd></div>
@@ -247,7 +254,7 @@
           <div class="ficha-bloco"><h3><i class="sw sw-bi" aria-hidden="true"></i>BI</h3><p>Excel avançado, Power BI, DAX, modelagem dimensional e visualização de dados.</p></div>
           <div class="ficha-bloco"><h3><i class="sw sw-ia" aria-hidden="true"></i>Automação/IA</h3><p>Automação de relatórios, ETL, APIs, LLMs (Claude API), scikit-learn e testes com pytest.</p></div>
         </div>
-        <aside class="legenda" aria-labelledby="leg-t">
+        <div class="legenda">
           <h3 id="leg-t" class="rotulo">Legenda · padrões de referência</h3>
           <ul>
             <li><b>VM0048</b>REDD+ (Verra)</li>
@@ -256,7 +263,7 @@
             <li><b>Cercarbono</b>M/LU-REDD+ e ARR</li>
             <li><b>EUDR</b>Regulamento (UE) 2023/1115 · rastreabilidade</li>
           </ul>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -269,7 +276,7 @@
           <p class="ct-lead">Aberto a vagas e projetos em geoprocessamento, MRV e dados de carbono.</p>
           <p class="email">
             <a href="mailto:ailtoncastro22@gmail.com">ailtoncastro22@gmail.com</a>
-            <button class="copiar" type="button" data-copy="ailtoncastro22@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar</span></button>
+            <button class="copiar" type="button" data-copy="ailtoncastro22@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar<span class="sr-only"> e-mail</span></span></button>
             <span class="copiado" role="status"></span>
           </p>
           <ul class="ct-links">
@@ -284,12 +291,12 @@
   <footer class="rodape">
     <div class="wrap rodape-grid">
       <svg class="escala" viewBox="0 0 120 22" aria-hidden="true">
-        <rect class="esc-a" x="1" y="2" width="30" height="5"/><rect class="esc-b" x="31" y="2" width="30" height="5"/><rect class="esc-a" x="61" y="2" width="30" height="5"/>
-        <text x="1" y="19">0</text><text x="58" y="19">5</text><text x="85" y="19">10 km</text>
+        <rect class="esc-a" x="1" y="2" width="45" height="5"/><rect class="esc-b" x="46" y="2" width="45" height="5"/>
+        <text x="1" y="19">0</text><text x="46" y="19" text-anchor="middle">5</text><text x="91" y="19" text-anchor="middle">10 km</text>
       </svg>
       <p>© <span id="ano">2026</span> Ailton Mereles De Castro Junior · Os dados de todos os projetos são sintéticos/demonstrativos.</p>
       <p class="mono">HTML, CSS e JS sem frameworks · Fraunces, Hanken Grotesk e JetBrains Mono (OFL)</p>
-      <a class="topo-link" href="#inicio">Topo ↑</a>
+      <a class="topo-link" href="#inicio">Topo <svg class="i" aria-hidden="true"><use href="#i-up"/></svg></a>
     </div>
   </footer>
 

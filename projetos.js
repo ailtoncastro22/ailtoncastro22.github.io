@@ -119,7 +119,7 @@ window.PROJETOS = [
     imagem: "img/08-etl.webp",
     w: 1400,
     h: 672,
-    alt: "Gráfico de barras da receita por categoria carregada no data warehouse",
+    alt: "Gráfico de áreas empilhadas da receita mensal por categoria, lida da view vw_vendas_mensais do data warehouse",
     repo: `${GITHUB}/08-pipeline-etl-dados`,
     demo: "demos/etl.html",
     demoTexto: "Painel do pipeline",
