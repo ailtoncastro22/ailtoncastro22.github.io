@@ -360,6 +360,7 @@ html:not(.js) .filtros,html:not(.js) .tema,html:not(.js) .copiar{display:none}
 @media (max-width:480px){.legenda li{grid-template-columns:1fr;gap:0}}
 
 /* ---------- CONTATO ---------- */
+.deep{background:var(--deep);color:var(--deep-ink);border:1px solid var(--deep-line);border-radius:var(--r-lg)}
 .contato{position:relative;isolation:isolate;overflow:clip;padding:clamp(2rem,1rem + 5vw,5rem)}
 .contato::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--deep-contour);-webkit-mask:url(assets/contours.svg) right/cover no-repeat;mask:url(assets/contours.svg) right/cover no-repeat}
 .contato .rotulo,.ct-lead{color:var(--deep-muted)}
